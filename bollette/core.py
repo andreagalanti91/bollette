@@ -50,23 +50,47 @@ def costo_annuo_vendita(prezzo, quota_fissa_mese, consumo_annuo):
     return prezzo * consumo_annuo + (quota_fissa_mese or 0) * 12
 
 
-def confronto(db, offerte, fornitura):
-    """Classifica tariffa attuale + offerte di mercato per costo annuo stimato."""
+def condizioni_scadute(f, oggi=None):
+    sc = f.get("scadenza_condizioni")
+    return bool(sc) and _d(sc) <= (oggi or date.today())
+
+
+def prezzo_attuale(f, oggi=None):
+    """(prezzo, quota fissa, stimato?): se le condizioni sono scadute usa la stima del rinnovo."""
+    if condizioni_scadute(f, oggi) and f.get("prezzo_rinnovo_stimato") is not None:
+        return f["prezzo_rinnovo_stimato"], f.get("quota_fissa_rinnovo_stimata", f.get("quota_fissa_mese")), True
+    return f.get("prezzo_unitario"), f.get("quota_fissa_mese"), False
+
+
+def _prezzo_offerta(o, offerte, fornitura):
+    """Prezzo confrontabile: indice + spread per le indicizzate; luce + dispacciamento se non incluso."""
+    if o.get("indice"):
+        p = offerte["indici"][o["indice"]]["valore"] + o["spread"]
+    else:
+        p = o.get("prezzo_unitario")
+    if p is not None and fornitura == "luce" and not o.get("dispacciamento_incluso"):
+        p += offerte.get("dispacciamento_luce", 0)
+    return p
+
+
+def confronto(db, offerte, fornitura, consumo=None, oggi=None):
+    """Classifica tariffa attuale + offerte di mercato per costo annuo stimato (solo componente vendita)."""
     f = db["forniture"][fornitura]
-    consumo = f["consumo_annuo_stimato"]
+    consumo = consumo or f["consumo_annuo_stimato"]
+    prezzo, quota, stimato = prezzo_attuale(f, oggi)
     righe = [{
         "fornitore": f["fornitore"],
-        "offerta": f["offerta"] + " (ATTUALE)",
-        "prezzo_unitario": f.get("prezzo_unitario"),
-        "quota_fissa_mese": f.get("quota_fissa_mese"),
-        "attuale": True,
-        "fonte": "bolletta",
+        "offerta": f["offerta"] + (" (ATTUALE, rinnovo stimato)" if stimato else " (ATTUALE)"),
+        "prezzo_unitario": prezzo, "prezzo_confronto": prezzo,
+        "quota_fissa_mese": quota, "attuale": True, "stimato": stimato,
+        "tipo_prezzo": f.get("tipo_prezzo", ""), "fonte": "bolletta",
     }]
     for o in offerte.get(fornitura, []):
-        righe.append(dict(o, attuale=False))
+        righe.append(dict(o, attuale=False, prezzo_confronto=_prezzo_offerta(o, offerte, fornitura)))
     for r in righe:
-        r["costo_annuo"] = costo_annuo_vendita(r["prezzo_unitario"], r["quota_fissa_mese"], consumo)
+        r["costo_annuo"] = costo_annuo_vendita(r["prezzo_confronto"], r["quota_fissa_mese"], consumo)
         r["incompleta"] = r["quota_fissa_mese"] is None
+        r["indicizzata"] = bool(r.get("indice"))
     righe.sort(key=lambda r: (r["incompleta"], r["costo_annuo"] is None, r["costo_annuo"] or 0))
     attuale = next(r for r in righe if r["attuale"])
     for r in righe:
@@ -74,9 +98,23 @@ def confronto(db, offerte, fornitura):
             attuale["costo_annuo"] - r["costo_annuo"]
             if r["costo_annuo"] is not None and attuale["costo_annuo"] is not None else None
         )
-    migliore = next((r for r in righe if not r["incompleta"]), righe[0])
+    # migliore alternativa "affidabile": prezzo fisso, dati completi, nessun avviso
+    affidabili = [r for r in righe if not r["attuale"] and not r["incompleta"]
+                  and not r.get("avviso") and not r["indicizzata"]]
+    migliore = affidabili[0] if affidabili else attuale
     return {"consumo_annuo": consumo, "unita": f["unita"], "righe": righe,
             "migliore": migliore, "attuale": attuale}
+
+
+def sensibilita(db, offerte, fornitura, consumi):
+    """Per ogni consumo annuo: costo attuale, migliore alternativa affidabile e risparmio."""
+    out = []
+    for c in consumi:
+        cf = confronto(db, offerte, fornitura, consumo=c)
+        m = cf["migliore"]
+        out.append({"consumo": c, "attuale": cf["attuale"]["costo_annuo"], "migliore": m,
+                    "risparmio": cf["attuale"]["costo_annuo"] - m["costo_annuo"]})
+    return out
 
 
 def soglia_convenienza(a, b):
@@ -96,8 +134,9 @@ def avviso_condizioni(fornitura, oggi=None):
     oggi = oggi or date.today()
     gg = (_d(sc) - oggi).days
     if gg <= 0:
-        return (f"ATTENZIONE: condizioni economiche scadute il {sc}. Il prezzo usato è quello vecchio: "
-                "verifica le nuove condizioni (lettera di rinnovo) e aggiorna i dati.")
+        stima = " Il confronto usa una STIMA del nuovo prezzo." if fornitura.get("prezzo_rinnovo_stimato") else ""
+        return (f"ATTENZIONE: condizioni economiche scadute il {_it(sc)}: il prezzo è cambiato.{stima} "
+                "Inserisci i valori della lettera di rinnovo per un confronto esatto.")
     if gg <= 60:
         return f"Condizioni economiche in scadenza il {sc} (tra {gg} giorni): ricontrolla il confronto."
     return None
@@ -117,45 +156,47 @@ RATING = [  # (rapporto massimo costo attuale / migliore offerta, voto, giudizio
 
 
 def valuta(db, offerte, fornitura, oggi=None):
-    """Voto della tariffa, quando cambiarla e migliore alternativa di oggi."""
+    """Voto della tariffa, quando cambiarla e migliore alternativa affidabile di oggi."""
     oggi = oggi or date.today()
     f = db["forniture"][fornitura]
-    c = confronto(db, offerte, fornitura)
-    att = c["attuale"]
-    alternative = [r for r in c["righe"] if not r["attuale"] and not r["incompleta"]]
-    migliore = alternative[0] if alternative else None
-    rapporto = att["costo_annuo"] / migliore["costo_annuo"] if migliore else 1
+    c = confronto(db, offerte, fornitura, oggi=oggi)
+    att, mb = c["attuale"], c["migliore"]
+    if mb is att:
+        mb = None
+    rapporto = att["costo_annuo"] / mb["costo_annuo"] if mb else 1
     voto, giudizio = next((v, g) for lim, v, g in RATING if rapporto <= lim)
-    risparmio = att["costo_annuo"] - migliore["costo_annuo"] if migliore else 0
+    risparmio = att["costo_annuo"] - mb["costo_annuo"] if mb else 0
 
     sc = f.get("scadenza_condizioni")
-    scaduta = bool(sc) and _d(sc) <= oggi
+    scaduta = condizioni_scadute(f, oggi)
     decidi_entro = (_d(sc) - timedelta(days=ANTICIPO_CAMBIO)) if sc else None
     penale = (f.get("oneri_recesso") or "").lower() not in ("", "no", "non previsti")
 
     if scaduta:
         quando, urgenza = "Adesso", "alta"
-        azione = (f"Condizioni scadute il {_it(sc)}: il prezzo cambia. Recupera la lettera di rinnovo e "
-                  "ricalcola il confronto; se il nuovo prezzo supera il mercato, cambia subito.")
-        provvisorio = True
+        vecchio = costo_annuo_vendita(f["prezzo_unitario"], f["quota_fissa_mese"], c["consumo_annuo"])
+        azione = (f"Condizioni scadute il {_it(sc)}: dal giorno dopo paghi un prezzo nuovo. "
+                  f"Prima pagavi circa {vecchio:.0f} €/anno; con il rinnovo stimato circa {att['costo_annuo']:.0f} €/anno. "
+                  + (f"Cambiando risparmi circa {risparmio:.0f} €/anno rispetto alla stima." if risparmio > 0 else
+                     "Anche col rinnovo stimato resta competitiva.")
+                  + " Conferma il nuovo prezzo dalla lettera di rinnovo.")
+        provvisorio = att.get("stimato", False)
     elif risparmio >= SOGLIA_RISPARMIO and not penale:
-        quando, urgenza = "Adesso", "media"
-        azione = (f"Puoi cambiare subito: risparmi circa {risparmio:.0f} €/anno e non ci sono penali di recesso.")
-        provvisorio = False
+        quando, urgenza, provvisorio = "Adesso", "media", False
+        azione = f"Puoi cambiare subito: risparmi circa {risparmio:.0f} €/anno e non ci sono penali di recesso."
     elif decidi_entro:
-        quando, urgenza = _it(decidi_entro.isoformat()), "bassa"
-        extra = (f" Oggi il risparmio sarebbe di {risparmio:.0f} €/anno, sotto la soglia di {SOGLIA_RISPARMIO} €."
+        quando, urgenza, provvisorio = _it(decidi_entro.isoformat()), "bassa", False
+        extra = (f" Oggi cambiando risparmieresti {risparmio:.0f} €/anno: sotto la soglia di {SOGLIA_RISPARMIO} €, non vale il cambio."
                  if risparmio > 0 else " Oggi resta la più conveniente.")
         azione = (f"Condizioni bloccate fino al {_it(sc)}. Rifai il confronto entro il {_it(decidi_entro.isoformat())} "
-                  f"({ANTICIPO_CAMBIO} giorni prima) per avere il tempo di cambiare." + extra)
-        provvisorio = False
+                  f"({ANTICIPO_CAMBIO} giorni prima)." + extra)
     else:
         quando, urgenza, provvisorio = "—", "bassa", False
         azione = "Scadenza delle condizioni non nota: controlla la bolletta."
     return {
         "voto": voto, "giudizio": giudizio, "rapporto": rapporto, "provvisorio": provvisorio,
-        "costo_attuale": att["costo_annuo"], "migliore": migliore, "risparmio": risparmio,
-        "scadenza": sc, "decidi_entro": decidi_entro.isoformat() if decidi_entro else None,
+        "costo_attuale": att["costo_annuo"], "migliore": mb, "risparmio": risparmio,
+        "scadenza": sc, "scaduta": scaduta, "decidi_entro": decidi_entro.isoformat() if decidi_entro else None,
         "quando": quando, "urgenza": urgenza, "azione": azione, "penale": penale,
         "confronto": c,
     }

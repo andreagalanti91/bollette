@@ -91,6 +91,10 @@ li.is-cur{background:rgba(255,255,255,.05)}
 .pill{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--tint-bg);color:var(--tint);font-size:11.5px;font-weight:600}
 .lists{display:grid;gap:14px}
 @media (min-width:760px){.lists{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sens{margin-top:10px;padding:12px 14px;border-radius:var(--r-tile);background:var(--glass2);border:1px solid var(--line)}
+.sr{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:5px 0;border-top:1px solid var(--line)}
+.sens .lbl+.sr{border-top:0;margin-top:4px}
+.sr.here{font-weight:650}.sr.here span:first-child::after{content:" · tu";color:var(--tint)}
 .foot{margin:24px 8px 0;color:var(--label3);font-size:12px;line-height:1.5}
 .foot p{margin:6px 0}
 </style></head><body><main>
@@ -100,8 +104,8 @@ li.is-cur{background:rgba(255,255,255,.05)}
   <div class="hnum">90,66 €</div>
   <div class="sub">luce, gas e acqua · ultimi periodi fatturati</div>
   <div class="chips">
-    <span class="chip warn">2 azioni da fare</span>
-    <span class="chip">fino a 32 €/anno risparmiabili</span>
+    <span class="chip warn">1 azione da fare</span>
+    <span class="chip">fino a 74 €/anno risparmiabili</span>
   </div>
 </section>
 <div class="grid"><article class="glass card">
@@ -117,39 +121,41 @@ li.is-cur{background:rgba(255,255,255,.05)}
     <div class="tile"><div class="lbl">costo annuo vendita</div><div class="tv">226 €</div><div class="meta">694 kWh/anno</div></div>
     <div class="tile"><div class="lbl">condizioni fino al</div><div class="tv ">31/10/2027</div><div class="meta">recesso: Non previsti</div></div>
   </div>
-  <div class="when u-media">
+  <div class="when u-bassa">
     <div class="lbl">quando cambiare</div>
-    <div class="wq">Adesso</div>
-    <p>Puoi cambiare subito: risparmi circa 32 €/anno e non ci sono penali di recesso.</p>
+    <div class="wq">01/09/2027</div>
+    <p>Condizioni bloccate fino al 31/10/2027. Rifai il confronto entro il 01/09/2027 (60 giorni prima). Oggi cambiando risparmieresti 22 €/anno: sotto la soglia di 25 €, non vale il cambio.</p>
   </div>
   <div class="alt">
-  <div class="lbl">migliore alternativa oggi</div>
-  <div class="row"><span>Engie · Energia PuntoFisso 24 mesi</span><b class="pos">−32 €/anno</b></div>
-  <div class="meta">0,1580 €/kWh · fisso 7,00 €/mese · 194 €/anno</div>
+  <div class="lbl">migliore alternativa oggi (prezzo fisso, dati verificabili)</div>
+  <div class="row"><span>Engie · Energia PuntoFisso 24 mesi</span><b class="pos">−22 €/anno</b></div>
+  <div class="meta">0,1726 €/kWh · fisso 7,00 €/mese · 204 €/anno</div>
 </div>
+  <div class="sens"><div class="lbl">se i consumi annui fossero…</div><div class="sr"><span>500 kWh</span><span class="pos">Engie −33 €</span></div><div class="sr here"><span>694 kWh</span><span class="pos">Engie −22 €</span></div><div class="sr"><span>1000 kWh</span><span class="pos">Engie −5 €</span></div><div class="sr"><span>1500 kWh</span><span class="muted">resta</span></div><div class="sr"><span>2000 kWh</span><span class="muted">resta</span></div></div>
 </article><article class="glass card">
   <header class="ch">
     <span class="ico gas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22c4 0 7-2.8 7-6.8 0-3.9-3-6.4-4.4-9.7-.4 2-1.5 3.3-2.6 3.9C11.5 6.8 10.4 4 8.7 2 9 6.5 5 9.6 5 15.2 5 19.2 8 22 12 22Z"/></svg></span>
     <div class="ct"><div class="lbl">Gas</div><div class="cn">Eni Plenitude</div><div class="meta">Fixa Time Gas Smart</div></div>
-    <div class="grade gA" title="Ottima: la più conveniente del mercato">A</div>
+    <div class="grade gC" title="Nella media: si può risparmiare">C</div>
   </header>
-  <div class="judg">Ottima: la più conveniente del mercato <span class="prov">provvisorio</span></div>
+  <div class="judg">Nella media: si può risparmiare <span class="prov">provvisorio</span></div>
   <div class="tiles">
     <div class="tile"><div class="lbl">ultima bolletta</div><div class="tv">56,98 €</div><div class="meta">01/10/2026 → 30/11/2026</div></div>
-    <div class="tile"><div class="lbl">prezzo attuale</div><div class="tv">0,4149</div><div class="meta">€/Smc + 6,00 €/mese</div></div>
-    <div class="tile"><div class="lbl">costo annuo vendita</div><div class="tv">158 €</div><div class="meta">207 Smc/anno</div></div>
+    <div class="tile"><div class="lbl">prezzo attuale (stima rinnovo)</div><div class="tv">0,7220</div><div class="meta">€/Smc + 12,00 €/mese</div></div>
+    <div class="tile"><div class="lbl">costo annuo vendita</div><div class="tv">293 €</div><div class="meta">207 Smc/anno</div></div>
     <div class="tile"><div class="lbl">condizioni fino al</div><div class="tv neg">01/12/2026</div><div class="meta">recesso: no</div></div>
   </div>
   <div class="when u-alta">
     <div class="lbl">quando cambiare</div>
     <div class="wq">Adesso</div>
-    <p>Condizioni scadute il 01/12/2026: il prezzo cambia. Recupera la lettera di rinnovo e ricalcola il confronto; se il nuovo prezzo supera il mercato, cambia subito.</p>
+    <p>Condizioni scadute il 01/12/2026: dal giorno dopo paghi un prezzo nuovo. Prima pagavi circa 158 €/anno; con il rinnovo stimato circa 293 €/anno. Cambiando risparmi circa 52 €/anno rispetto alla stima. Conferma il nuovo prezzo dalla lettera di rinnovo.</p>
   </div>
   <div class="alt">
-  <div class="lbl">migliore alternativa oggi</div>
-  <div class="row"><span>Dufercoenergia · Evergreen FIX 24 Mesi</span><b class="neg">+52 €/anno</b></div>
-  <div class="meta">0,6100 €/Smc · fisso 7,00 €/mese · 210 €/anno</div><div class="note warn">Dato da verificare: penale di uscita segnalata</div>
+  <div class="lbl">migliore alternativa oggi (prezzo fisso, dati verificabili)</div>
+  <div class="row"><span>Octopus Energy · Fissa 12M</span><b class="pos">−52 €/anno</b></div>
+  <div class="meta">0,7600 €/Smc · fisso 7,00 €/mese · 241 €/anno</div>
 </div>
+  <div class="sens"><div class="lbl">se i consumi annui fossero…</div><div class="sr"><span>150 Smc</span><span class="pos">Octopus Energy −54 €</span></div><div class="sr here"><span>207 Smc</span><span class="pos">Octopus Energy −52 €</span></div><div class="sr"><span>300 Smc</span><span class="pos">Octopus Energy −49 €</span></div><div class="sr"><span>500 Smc</span><span class="pos">Octopus Energy −41 €</span></div></div>
 </article><article class="glass card">
   <header class="ch">
     <span class="ico acqua"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5S5.5 9.6 5.5 14.4a6.5 6.5 0 0 0 13 0C18.5 9.6 12 2.5 12 2.5Z"/></svg></span>
@@ -166,47 +172,83 @@ li.is-cur{background:rgba(255,255,255,.05)}
   <div class="sh"><h3>Luce</h3><span class="meta">costo annuo · 694 kWh</span></div>
   <ul><li class="">
   <div class="li-main"><div class="li-t"><a href="https://selectra.net/energia/guida/confronto/migliore-offerta-luce" target="_blank" rel="noopener">Engie</a></div><div class="meta">Energia PuntoFisso 24 mesi</div>
-  <div class="meta">0,1580 €/kWh · fisso 7,00 €/mese</div></div>
-  <div class="li-r"><div class="li-v">194 €</div><b class="pos">−32 €</b></div>
+  <div class="meta">0,1726 €/kWh · fisso 7,00 €/mese</div></div>
+  <div class="li-r"><div class="li-v">204 €</div><b class="pos">−22 €</b></div>
+</li><li class="">
+  <div class="li-main"><div class="li-t"><a href="https://octopusenergy.it/le-nostre-tariffe" target="_blank" rel="noopener">Octopus Energy</a></div><div class="meta">Fissa 12M</div>
+  <div class="meta">0,2016 €/kWh · fisso 6,00 €/mese</div></div>
+  <div class="li-r"><div class="li-v">212 €</div><b class="pos">−14 €</b></div>
+</li><li class="">
+  <div class="li-main"><div class="li-t"><a href="https://luce-gas.it/confronto/offerte-luce" target="_blank" rel="noopener">Alperia</a></div><div class="meta">Smile Easy Luce</div>
+  <div class="meta">0,1616 €/kWh · fisso 9,10 €/mese</div></div>
+  <div class="li-r"><div class="li-v">221 €</div><b class="pos">−4 €</b></div>
+</li><li class="">
+  <div class="li-main"><div class="li-t"><a href="https://www.economyup.it/energia/tariffe-luce-pun-oggi-energia-vedochiaro-engie-dicembre-2026/" target="_blank" rel="noopener">Engie</a></div><div class="meta">Energia VedoChiaro (PUN + 0,008)</div>
+  <div class="meta">~0,2715 €/kWh · fisso 3,00 €/mese</div></div>
+  <div class="li-r"><div class="li-v">224 €</div><b class="pos">−1 €</b></div>
 </li><li class="">
   <div class="li-main"><div class="li-t"><a href="https://www.facile.it/energia-luce-gas/news/offerte-luce-prezzo-fisso-dicembre-2026.html" target="_blank" rel="noopener">Pulsee</a></div><div class="meta">Luce RELAX Fix 60</div>
-  <div class="meta">0,1456 €/kWh · fisso 9,50 €/mese</div></div>
-  <div class="li-r"><div class="li-v">215 €</div><b class="pos">−11 €</b></div>
+  <div class="meta">0,1602 €/kWh · fisso 9,50 €/mese</div></div>
+  <div class="li-r"><div class="li-v">225 €</div><b class="pos">−0 €</b></div>
 </li><li class="is-cur">
   <div class="li-main"><div class="li-t">Acea Energia</div><div class="meta">Acea Energia Fix</div>
   <div class="meta">0,1176 €/kWh · fisso 12,00 €/mese</div></div>
   <div class="li-r"><div class="li-v">226 €</div><span class="pill">attuale</span></div>
 </li><li class="">
+  <div class="li-main"><div class="li-t"><a href="https://www.sostariffe.it/news/luce-e-gas-a-prezzi-super-convenienti-prorogata-lesclusiva-plenitude-su-sostariffe-it-411633/" target="_blank" rel="noopener">Eni Plenitude</a></div><div class="meta">Fixa Time 24 Click (con domiciliazione)</div>
+  <div class="meta">0,1557 €/kWh · fisso 12,00 €/mese</div></div>
+  <div class="li-r"><div class="li-v">252 €</div><b class="neg">+26 €</b></div>
+</li><li class="">
+  <div class="li-main"><div class="li-t"><a href="https://www.hwupgrade.it/news/web/sorgenia-altri-sconti-in-bolletta-fino-a-100-euro-con-luce-e-gas-ecco-le-nuove-offerte_163520.html" target="_blank" rel="noopener">Sorgenia</a></div><div class="meta">Next Energy PUNtuale Luce (bonus 30 €)</div>
+  <div class="meta">~0,2735 €/kWh · fisso 5,20 €/mese</div></div>
+  <div class="li-r"><div class="li-v">252 €</div><b class="neg">+27 €</b></div>
+</li><li class="">
   <div class="li-main"><div class="li-t"><a href="https://www.facile.it/energia-luce-gas/news/offerte-luce-prezzo-fisso-dicembre-2026.html" target="_blank" rel="noopener">Ajò Energia</a></div><div class="meta">Fisso 36</div>
-  <div class="meta">0,1850 €/kWh · fisso 12,00 €/mese</div></div>
-  <div class="li-r"><div class="li-v">272 €</div><b class="neg">+47 €</b></div>
+  <div class="meta">0,1996 €/kWh · fisso 12,00 €/mese</div></div>
+  <div class="li-r"><div class="li-v">283 €</div><b class="neg">+57 €</b></div>
 </li></ul>
 </section><section class="glass list">
   <div class="sh"><h3>Gas</h3><span class="meta">costo annuo · 207 Smc</span></div>
-  <ul><li class="is-cur">
-  <div class="li-main"><div class="li-t">Eni Plenitude</div><div class="meta">Fixa Time Gas Smart</div>
-  <div class="meta">0,4149 €/Smc · fisso 6,00 €/mese</div></div>
-  <div class="li-r"><div class="li-v">158 €</div><span class="pill">attuale</span></div>
-</li><li class="">
+  <ul><li class="">
   <div class="li-main"><div class="li-t"><a href="https://comparaoffertelucegas.it/offerte-gas-prezzo-fisso/" target="_blank" rel="noopener">Dufercoenergia</a></div><div class="meta">Evergreen FIX 24 Mesi</div>
   <div class="meta">0,6100 €/Smc · fisso 7,00 €/mese</div></div>
-  <div class="li-r"><div class="li-v">210 €</div><b class="neg">+52 €</b></div>
+  <div class="li-r"><div class="li-v">210 €</div><b class="pos">−83 €</b></div>
 </li><li class="">
-  <div class="li-main"><div class="li-t"><a href="https://www.facile.it/energia-luce-gas/news/offerte-gas-dicembre-2026.html" target="_blank" rel="noopener">Eni Plenitude</a></div><div class="meta">Fixa Black Friday Gas (RID)</div>
+  <div class="li-main"><div class="li-t"><a href="https://www.tariffo.it/gas/migliori-offerte" target="_blank" rel="noopener">Alperia</a></div><div class="meta">Gas Home Promo (PSV + 0,16)</div>
+  <div class="meta">~1,1243 €/Smc · fisso 0,00 €/mese</div></div>
+  <div class="li-r"><div class="li-v">233 €</div><b class="pos">−61 €</b></div>
+</li><li class="">
+  <div class="li-main"><div class="li-t"><a href="https://octopusenergy.it/le-nostre-tariffe" target="_blank" rel="noopener">Octopus Energy</a></div><div class="meta">Fissa 12M</div>
+  <div class="meta">0,7600 €/Smc · fisso 7,00 €/mese</div></div>
+  <div class="li-r"><div class="li-v">241 €</div><b class="pos">−52 €</b></div>
+</li><li class="">
+  <div class="li-main"><div class="li-t"><a href="https://luce-gas.it/fornitori/engie/offerte" target="_blank" rel="noopener">Engie</a></div><div class="meta">Energia VedoChiaro Gas (PSV + 0,035)</div>
+  <div class="meta">~0,9993 €/Smc · fisso 3,00 €/mese</div></div>
+  <div class="li-r"><div class="li-v">243 €</div><b class="pos">−51 €</b></div>
+</li><li class="">
+  <div class="li-main"><div class="li-t"><a href="https://www.sostariffe.it/news/luce-e-gas-a-prezzi-super-convenienti-prorogata-lesclusiva-plenitude-su-sostariffe-it-411633/" target="_blank" rel="noopener">Eni Plenitude</a></div><div class="meta">Fixa Time 24 Click (con domiciliazione)</div>
+  <div class="meta">0,6270 €/Smc · fisso 12,00 €/mese</div></div>
+  <div class="li-r"><div class="li-v">274 €</div><b class="pos">−20 €</b></div>
+</li><li class="is-cur">
+  <div class="li-main"><div class="li-t">Eni Plenitude</div><div class="meta">Fixa Time Gas Smart (ATTUALE, rinnovo stimato)</div>
   <div class="meta">0,7220 €/Smc · fisso 12,00 €/mese</div></div>
-  <div class="li-r"><div class="li-v">293 €</div><b class="neg">+136 €</b></div>
+  <div class="li-r"><div class="li-v">293 €</div><span class="pill">attuale</span></div>
+</li><li class="">
+  <div class="li-main"><div class="li-t"><a href="https://luce-gas.it/fornitori/eni/prezzo-gas" target="_blank" rel="noopener">Eni Plenitude</a></div><div class="meta">Fixa Time 24 Gas (con domiciliazione)</div>
+  <div class="meta">0,7220 €/Smc · fisso 12,00 €/mese</div></div>
+  <div class="li-r"><div class="li-v">293 €</div><b class="neg">+0 €</b></div>
 </li><li class="">
   <div class="li-main"><div class="li-t"><a href="https://www.facile.it/energia-luce-gas/news/offerte-gas-dicembre-2026.html" target="_blank" rel="noopener">Metamer</a></div><div class="meta">Blocco 36</div>
   <div class="meta">0,7250 €/Smc · fisso 12,00 €/mese</div></div>
-  <div class="li-r"><div class="li-v">294 €</div><b class="neg">+136 €</b></div>
+  <div class="li-r"><div class="li-v">294 €</div><b class="neg">+1 €</b></div>
 </li><li class="">
-  <div class="li-main"><div class="li-t"><a href="https://luce-gas.it/confronto/migliore-offerta-gas" target="_blank" rel="noopener">Iren</a></div><div class="meta">Offerta gas fissa (dal 4/12)</div>
+  <div class="li-main"><div class="li-t"><a href="https://luce-gas.it/confronto/migliore-offerta-gas" target="_blank" rel="noopener">Iren</a></div><div class="meta">Gas fisso (dal 4/12)</div>
   <div class="meta">0,7600 €/Smc · fisso 12,00 €/mese</div></div>
-  <div class="li-r"><div class="li-v">301 €</div><b class="neg">+143 €</b></div>
+  <div class="li-r"><div class="li-v">301 €</div><b class="neg">+8 €</b></div>
 </li><li class="">
-  <div class="li-main"><div class="li-t"><a href="https://selectra.net/energia/guida/confronto/tariffe-luce-gas" target="_blank" rel="noopener">Lene</a></div><div class="meta">Leggera Gas 24</div>
-  <div class="meta">0,8100 €/Smc · fisso n.d./mese</div></div>
-  <div class="li-r"><div class="li-v">168 €</div><span class="muted">dati incompleti</span></div>
+  <div class="li-main"><div class="li-t"><a href="https://www.tomshw.it/altro/engie-o-edison-offerte-gas-quote-annue-e-rinnovo" target="_blank" rel="noopener">Edison</a></div><div class="meta">Dynamic Gas (PSV + 0,055)</div>
+  <div class="meta">~1,0193 €/Smc · fisso 8,25 €/mese</div></div>
+  <div class="li-r"><div class="li-v">310 €</div><b class="neg">+17 €</b></div>
 </li></ul>
 </section></div>
 <h2>Storico</h2>
@@ -221,6 +263,6 @@ li.is-cur{background:rgba(255,255,255,.05)}
 <div class="li-r"><div class="li-v">49,80 €</div><div class="meta">scad. 17/07/2026</div></div></li></ul></section>
 <div class="foot">
 <p><b>Rating</b> = costo annuo attuale ÷ migliore offerta: <b>A</b> ottima · <b>B</b> buona · <b>C</b> nella media · <b>D</b> cara · <b>E</b> molto cara.</p>
-<p>Prezzi della sola componente vendita (energia + quota fissa di commercializzazione), dichiarati dai comparatori. Trasporto, oneri e imposte sono regolati e uguali per tutti i fornitori, quindi esclusi dal confronto. Verificare sempre la scheda sintetica dell&#x27;offerta prima di cambiare. "Quando cambiare" tiene conto di 60 giorni per completare il cambio e di una soglia di 25 €/anno di risparmio.</p>
+<p>Solo componente vendita (energia + quota fissa di commercializzazione), da comparatori e articoli di dicembre 2026: verificare sempre la scheda sintetica. Trasporto, oneri e imposte sono regolati e uguali per tutti. Luce: alle offerte che non dichiarano il dispacciamento incluso si aggiungono 0,0146 €/kWh (valore CDISPD della tua bolletta Acea), per confrontarle alla pari. Indicizzate: stimate con PUN/PSV di novembre 2026; il costo reale segue il mercato. "Quando cambiare" tiene conto di 60 giorni per completare il cambio e di una soglia di 25 €/anno di risparmio.</p>
 </div>
 </main></body></html>

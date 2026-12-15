@@ -41,21 +41,28 @@ def cmd_report(_):
             mark = "→" if r["attuale"] else " "
             rs = r["risparmio_annuo"]
             rs_s = "" if r["attuale"] else "quota fissa ignota" if r["incompleta"] else "" if rs is None else (f"risparmi {eur(rs)}" if rs > 0 else f"spendi {eur(-rs)} in più")
-            pf = f"{r['prezzo_unitario']:.4f} €/{c['unita']}" if r["prezzo_unitario"] is not None else "n.d."
-            print(f" {mark} {r['fornitore'][:14]:14} {r['offerta'][:34]:34} {pf:>15}  "
+            pf = f"{r['prezzo_confronto']:.4f} €/{c['unita']}" if r["prezzo_confronto"] is not None else "n.d."
+            if r["indicizzata"]:
+                pf = "~" + pf
+            if r.get("avviso"):
+                rs_s += f"  [{r['avviso']}]"
+            print(f" {mark} {r['fornitore'][:14]:14} {r['offerta'][:34]:34} {pf:>16}  "
                   f"fisso {eur(r['quota_fissa_mese']):>8}/mese  {eur(r['costo_annuo']):>10}/anno  {rs_s}")
         v = core.valuta(db, off, k)
         mb = v["migliore"]
         print(f"  RATING {v['voto']}{' (provvisorio)' if v['provvisorio'] else ''} – {v['giudizio']}")
         print(f"  Quando cambiare: {v['quando']} – {v['azione']}")
         if mb:
-            print(f"  Migliore alternativa oggi: {mb['fornitore']} – {mb['offerta']} ({eur(mb['costo_annuo'])}/anno)")
-        best = c["migliore"]
-        if best["attuale"]:
-            print(f"  ✔ La tariffa attuale resta la più conveniente.\n")
-        else:
-            print(f"  ★ Migliore: {best['fornitore']} – {best['offerta']} "
-                  f"(risparmio stimato {eur(best['risparmio_annuo'])}/anno)\n")
+            print(f"  Migliore alternativa affidabile oggi (prezzo fisso, dati verificabili): {mb['fornitore']} – {mb['offerta']} ({eur(mb['costo_annuo'])}/anno)")
+        unit = c["unita"]
+        passi = [500, 700, 1000, 1500, 2000] if k == "luce" else [150, 207, 300, 500]
+        print("  Sensibilità ai consumi (costo annuo vendita: attuale → migliore alternativa affidabile):")
+        for x in core.sensibilita(db, off, k, passi):
+            esito = (f"cambia → {x['migliore']['fornitore']}, risparmi {eur(x['risparmio'])}" if x["risparmio"] > 0
+                     else "resta: l'attuale costa meno")
+            print(f"    {x['consumo']:>5} {unit}: attuale {eur(x['attuale']):>10} · migliore alternativa "
+                  f"{eur(x['migliore']['costo_annuo']):>10} · {esito}")
+        print()
         avviso = core.avviso_condizioni(db["forniture"][k])
         if avviso:
             print("  ! " + avviso + "\n")

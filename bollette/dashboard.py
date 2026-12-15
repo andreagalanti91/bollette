@@ -52,9 +52,9 @@ def _alternativa(f, v):
     segno = f'<b class="pos">−{eur(diff, 0)}/anno</b>' if diff > 0 else f'<b class="neg">+{eur(-diff, 0)}/anno</b>'
     avviso = f'<div class="note warn">{escape(mb["avviso"])}</div>' if mb.get("avviso") else ""
     return f"""<div class="alt">
-  <div class="lbl">migliore alternativa oggi</div>
+  <div class="lbl">migliore alternativa oggi (prezzo fisso, dati verificabili)</div>
   <div class="row"><span>{escape(mb['fornitore'])} · {escape(mb['offerta'])}</span>{segno}</div>
-  <div class="meta">{_p(mb['prezzo_unitario'])} €/{f['unita']} · fisso {eur(mb['quota_fissa_mese'])}/mese · {eur(mb['costo_annuo'], 0)}/anno</div>{avviso}
+  <div class="meta">{'~' if mb.get('indicizzata') else ''}{_p(mb['prezzo_confronto'])} €/{f['unita']} · fisso {eur(mb['quota_fissa_mese'])}/mese · {eur(mb['costo_annuo'], 0)}/anno</div>{avviso}
 </div>"""
 
 
@@ -69,7 +69,7 @@ def _rating_card(k, f, b, v):
   <div class="judg">{escape(v['giudizio'])} {prov}</div>
   <div class="tiles">
     <div class="tile"><div class="lbl">ultima bolletta</div><div class="tv">{eur(b['importo'])}</div><div class="meta">{it(b['periodo_da'])} → {it(b['periodo_a'])}</div></div>
-    <div class="tile"><div class="lbl">prezzo attuale</div><div class="tv">{_p(f['prezzo_unitario'])}</div><div class="meta">€/{f['unita']} + {eur(f['quota_fissa_mese'])}/mese</div></div>
+    <div class="tile"><div class="lbl">{'prezzo attuale (stima rinnovo)' if v['confronto']['attuale'].get('stimato') else 'prezzo attuale'}</div><div class="tv">{_p(v['confronto']['attuale']['prezzo_confronto'])}</div><div class="meta">€/{f['unita']} + {eur(v['confronto']['attuale']['quota_fissa_mese'])}/mese</div></div>
     <div class="tile"><div class="lbl">costo annuo vendita</div><div class="tv">{eur(v['costo_attuale'], 0)}</div><div class="meta">{f['consumo_annuo_stimato']:g} {f['unita']}/anno</div></div>
     <div class="tile"><div class="lbl">condizioni fino al</div><div class="tv {'neg' if v['provvisorio'] else ''}">{it(v['scadenza'])}</div><div class="meta">recesso: {escape(f.get('oneri_recesso') or 'n.d.')}</div></div>
   </div>
@@ -79,6 +79,7 @@ def _rating_card(k, f, b, v):
     <p>{escape(v['azione'])}</p>
   </div>
   {_alternativa(f, v)}
+  {_sensibilita(k, f, v.get('sens', []))}
 </article>"""
 
 
@@ -98,6 +99,15 @@ def _acqua(f, b):
 </article>"""
 
 
+def _sensibilita(k, f, sens):
+    righe = "".join(
+        f"""<div class="sr{' here' if abs(x['consumo'] - f['consumo_annuo_stimato']) < 1 else ''}"><span>{x['consumo']:g} {f['unita']}</span>"""
+        + (f"""<span class="pos">{escape(x['migliore']['fornitore'])} −{eur(x['risparmio'], 0)}</span>""" if x["risparmio"] > 0
+           else """<span class="muted">resta</span>""") + "</div>"
+        for x in sens)
+    return f"""<div class="sens"><div class="lbl">se i consumi annui fossero…</div>{righe}</div>"""
+
+
 def _confronto(k, v):
     c = v["confronto"]
     righe = []
@@ -114,7 +124,7 @@ def _confronto(k, v):
                 if fonte.startswith("http") else escape(r["fornitore"]))
         righe.append(f"""<li class="{'is-cur' if r['attuale'] else ''}">
   <div class="li-main"><div class="li-t">{nome}</div><div class="meta">{escape(r['offerta'].replace(' (ATTUALE)', ''))}</div>
-  <div class="meta">{_p(r['prezzo_unitario'])} €/{c['unita']} · fisso {eur(r['quota_fissa_mese'])}/mese</div></div>
+  <div class="meta">{'~' if r['indicizzata'] else ''}{_p(r['prezzo_confronto'])} €/{c['unita']} · fisso {eur(r['quota_fissa_mese'])}/mese</div></div>
   <div class="li-r"><div class="li-v">{eur(r['costo_annuo'], 0)}</div>{d}</div>
 </li>""")
     return f"""<section class="glass list">
@@ -210,6 +220,10 @@ li.is-cur{background:rgba(255,255,255,.05)}
 .pill{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--tint-bg);color:var(--tint);font-size:11.5px;font-weight:600}
 .lists{display:grid;gap:14px}
 @media (min-width:760px){.lists{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sens{margin-top:10px;padding:12px 14px;border-radius:var(--r-tile);background:var(--glass2);border:1px solid var(--line)}
+.sr{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:5px 0;border-top:1px solid var(--line)}
+.sens .lbl+.sr{border-top:0;margin-top:4px}
+.sr.here{font-weight:650}.sr.here span:first-child::after{content:" · tu";color:var(--tint)}
 .foot{margin:24px 8px 0;color:var(--label3);font-size:12px;line-height:1.5}
 .foot p{margin:6px 0}
 """
@@ -219,6 +233,10 @@ def genera(out_path):
     db, off = core.load(core.BOLLETTE_FILE), core.load(core.OFFERTE_FILE)
     ultime = core.ultime_bollette(db)
     val = {k: core.valuta(db, off, k) for k in ("luce", "gas")}
+    for k in val:
+        cons = db["forniture"][k]["consumo_annuo_stimato"]
+        passi = sorted({500, 1000, 1500, 2000, cons}) if k == "luce" else sorted({150, cons, 300, 500})
+        val[k]["sens"] = core.sensibilita(db, off, k, passi)
     cards = "".join(_rating_card(k, db["forniture"][k], ultime[k], val[k]) for k in ("luce", "gas") if k in ultime)
     cards += _acqua(db["forniture"]["acqua"], ultime.get("acqua"))
     confronti = "".join(_confronto(k, val[k]) for k in ("luce", "gas"))

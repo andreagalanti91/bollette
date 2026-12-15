@@ -31,3 +31,12 @@ Ogni tariffa riceve un voto da A a E: costo annuo attuale ÷ migliore offerta di
 - altrimenti la data entro cui rifare il confronto: 60 giorni prima della scadenza delle condizioni.
 
 La dashboard è mobile first, tema scuro "liquid glass" ripreso dal progetto radar.
+
+## Regole del confronto (revisione del 15/12/2026)
+
+- Condizioni scadute: se il nuovo prezzo non è noto si usa una **stima del rinnovo** (`prezzo_rinnovo_stimato`
+  in `data/bollette.json`), segnalata come provvisoria. Va sostituita con i valori della lettera di rinnovo.
+- Luce: alle offerte che non dichiarano il dispacciamento incluso si aggiunge il CDISPD della bolletta Acea (0,0146 €/kWh).
+- Indicizzate: indice (PUN/PSV dell'ultimo mese) + spread; mostrate con "~" ed escluse dalla "migliore alternativa".
+- "Migliore alternativa" = solo prezzo fisso, dati completi e nessun avviso (penali, solo nuovi clienti, dati vecchi).
+- Il report mostra anche la sensibilità ai consumi: con quali consumi annui conviene cambiare.
