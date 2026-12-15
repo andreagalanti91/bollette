@@ -179,7 +179,10 @@ def valuta(db, offerte, fornitura, oggi=None):
                   f"Prima pagavi circa {vecchio:.0f} €/anno; con il rinnovo stimato circa {att['costo_annuo']:.0f} €/anno. "
                   + (f"Cambiando risparmi circa {risparmio:.0f} €/anno rispetto alla stima." if risparmio > 0 else
                      "Anche col rinnovo stimato resta competitiva.")
-                  + " Conferma il nuovo prezzo dalla lettera di rinnovo.")
+                  + (f" MA: se Eni non ti ha mai inviato la lettera di rinnovo, resta il prezzo vecchio (circa {vecchio:.0f} €/anno, "
+                     "il più basso sul mercato) e conviene restare. Verifica in Area Personale → Documenti utili o chiedi a Eni "
+                     "per iscritto quale prezzo applica dal 01/12." if att.get("stimato") else
+                     " Conferma il nuovo prezzo dalla lettera di rinnovo."))
         provvisorio = att.get("stimato", False)
     elif risparmio >= SOGLIA_RISPARMIO and not penale:
         quando, urgenza, provvisorio = "Adesso", "media", False

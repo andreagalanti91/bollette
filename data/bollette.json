@@ -34,7 +34,7 @@
       "oneri_recesso": "no",
       "prezzo_rinnovo_stimato": 0.722,
       "quota_fissa_rinnovo_stimata": 12.0,
-      "rinnovo_nota": "Nuove condizioni in vigore dal 01/12/2026 (email Eni 23/10/2026), valori non noti. Stima: listino attuale Plenitude Fixa Time 24 Gas con domiciliazione (0,722 €/Smc + 12 €/mese). Sostituire con i valori della lettera di rinnovo."
+      "rinnovo_nota": "Email Eni 23/10/2026: 'ti abbiamo inviato la lettera di rinnovo... nuove condizioni dal 1 dicembre 2026'. Al 15/12/2026 l'utente non l'ha ricevuta e non è nelle email. Area Personale: condizioni scadute, applicate fino a nuova comunicazione con preavviso di 90 giorni. Stima rinnovo: listino Plenitude Fixa Time 24 Gas con domiciliazione (0,722 €/Smc + 12 €/mese)."
     },
     "acqua": {
       "fornitore": "Acquedotto del Fiora",
