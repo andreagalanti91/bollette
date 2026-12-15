@@ -1,0 +1,145 @@
+{
+  "forniture": {
+    "luce": {
+      "fornitore": "Acea Energia",
+      "offerta": "Acea Energia Fix",
+      "tipo_prezzo": "fisso",
+      "attiva_dal": "2026-11-01",
+      "codice": "POD IT001E41486659",
+      "numero_utenza": "691432963",
+      "unita": "kWh",
+      "consumo_annuo_stimato": 694,
+      "consumo_annuo_nota": "635 kWh dal 01/01/2026 al 30/11/2026 (da bolletta), riportati a 12 mesi.",
+      "prezzo_unitario": 0.117642,
+      "quota_fissa_mese": 12.0,
+      "prezzo_nota": "Dal box offerta della bolletta 922606036786 (sconti inclusi).",
+      "confronta": true,
+      "scadenza_condizioni": "2027-10-31",
+      "oneri_recesso": "Non previsti"
+    },
+    "gas": {
+      "fornitore": "Eni Plenitude",
+      "offerta": "Fixa Time Gas Smart",
+      "tipo_prezzo": "fisso",
+      "codice": "PDR 04180000104155",
+      "numero_cliente": "900305647779",
+      "unita": "Smc",
+      "consumo_annuo_stimato": 207.0,
+      "consumo_annuo_nota": "Consumo degli ultimi 12 mesi riportato in bolletta.",
+      "prezzo_unitario": 0.414892,
+      "quota_fissa_mese": 6.0,
+      "prezzo_nota": "Dal box offerta della bolletta 2642574966 (sconti inclusi).",
+      "confronta": true,
+      "scadenza_condizioni": "2026-12-01",
+      "oneri_recesso": "no",
+      "prezzo_rinnovo_stimato": 0.722,
+      "quota_fissa_rinnovo_stimata": 12.0,
+      "rinnovo_nota": "Email Eni 23/10/2026: 'ti abbiamo inviato la lettera di rinnovo... nuove condizioni dal 1 dicembre 2026'. Al 15/12/2026 l'utente non l'ha ricevuta e non è nelle email. Area Personale: condizioni scadute, applicate fino a nuova comunicazione con preavviso di 90 giorni. Stima rinnovo: listino Plenitude Fixa Time 24 Gas con domiciliazione (0,722 €/Smc + 12 €/mese)."
+    },
+    "acqua": {
+      "fornitore": "Acquedotto del Fiora",
+      "offerta": "Tariffa regolata (gestore unico)",
+      "unita": "mc",
+      "consumo_annuo_stimato": 67,
+      "consumo_annuo_nota": "Consumo medio annuo 2026 riportato in bolletta.",
+      "confronta": false
+    }
+  },
+  "bollette": [
+    {
+      "id": "acea-922606036786",
+      "fornitura": "luce",
+      "fornitore": "Acea Energia",
+      "numero": "922606036786",
+      "periodo_da": "2026-11-01",
+      "periodo_a": "2026-11-30",
+      "emessa": "2026-12-08",
+      "scadenza": "2026-12-28",
+      "importo": 46.74,
+      "consumo": 137.0,
+      "unita": "kWh",
+      "dettaglio": {
+        "materia_energia": 28.08,
+        "di_cui_quota_fissa_vendita": 12.0,
+        "di_cui_energia": 14.1,
+        "di_cui_dispacciamento": 1.98,
+        "trasporto_contatore": 9.87,
+        "oneri_sistema": 4.54,
+        "imposte": 4.25
+      },
+      "fasce": {
+        "F1": 0.36,
+        "F2": 0.33,
+        "F3": 0.31
+      },
+      "pagamento": "domiciliazione",
+      "fonte": "PDF bolletta"
+    },
+    {
+      "id": "eni-2637135347",
+      "fornitura": "gas",
+      "fornitore": "Eni Plenitude",
+      "numero": "2637135347",
+      "periodo_da": "2026-08-01",
+      "periodo_a": "2026-09-30",
+      "emessa": "2026-10-14",
+      "scadenza": "2026-11-06",
+      "importo": 30.34,
+      "consumo": 5,
+      "unita": "Smc",
+      "tipo_lettura": "reale",
+      "dettaglio": {
+        "vendita": 14.07,
+        "di_cui_quota_fissa_vendita": 12.0,
+        "rete": 13.4,
+        "oneri_sistema": -3.18,
+        "imposte": 1.03
+      },
+      "storico_mensile_smc": {
+        "2025-10": 4,
+        "2025-11": 25,
+        "2025-12": 51,
+        "2026-01": 62,
+        "2026-02": 25,
+        "2026-03": 21,
+        "2026-04": 6,
+        "2026-05": 4,
+        "2026-06": 1,
+        "2026-07": 2,
+        "2026-08": 2,
+        "2026-09": 3
+      },
+      "pagamento": "domiciliazione",
+      "fonte": "Email Eni 23/10/2026 + bolletta smart"
+    },
+    {
+      "id": "fiora-8026011000472522",
+      "fornitura": "acqua",
+      "fornitore": "Acquedotto del Fiora",
+      "numero": "8026011000472522",
+      "periodo_da": "2026-03-14",
+      "periodo_a": "2026-06-15",
+      "emessa": "2026-06-22",
+      "scadenza": "2026-07-17",
+      "importo": 49.8,
+      "consumo": 10,
+      "unita": "mc",
+      "fonte": "Email Fiora 24/06/2026 + bolletta interattiva"
+    },
+    {
+      "fornitura": "gas",
+      "fornitore": "Eni Plenitude",
+      "numero": "2642574966",
+      "periodo_da": "2026-10-01",
+      "periodo_a": "2026-11-30",
+      "emessa": "2026-12-02",
+      "scadenza": "2026-12-29",
+      "importo": 56.98,
+      "consumo": 30.0,
+      "unita": "Smc",
+      "consumo_stimato": 26.0,
+      "id": "eni-2642574966",
+      "fonte": "PDF bolletta"
+    }
+  ]
+}

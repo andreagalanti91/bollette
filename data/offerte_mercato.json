@@ -1,0 +1,30 @@
+{
+  "aggiornato": "2026-12-15",
+  "indici": {
+    "PUN": {"valore": 0.2489, "unita": "€/kWh", "mese": "2026-11", "fonte": "https://www.energetika-italia.com/prezzi-mercato-energia-gas/"},
+    "PSV": {"valore": 0.9643, "unita": "€/Smc", "mese": "2026-11", "fonte": "https://www.thequestion.it/psv-mese-per-mese/"}
+  },
+  "dispacciamento_luce": 0.0146,
+  "nota": "Solo componente vendita (energia + quota fissa di commercializzazione), da comparatori e articoli di dicembre 2026: verificare sempre la scheda sintetica. Trasporto, oneri e imposte sono regolati e uguali per tutti. Luce: alle offerte che non dichiarano il dispacciamento incluso si aggiungono 0,0146 €/kWh (valore CDISPD della tua bolletta Acea), per confrontarle alla pari. Indicizzate: stimate con PUN/PSV di novembre 2026; il costo reale segue il mercato.",
+  "luce": [
+    {"fornitore": "Engie", "offerta": "Energia PuntoFisso 24 mesi", "tipo_prezzo": "fisso 24 mesi", "prezzo_unitario": 0.158, "quota_fissa_mese": 7.00, "fonte": "https://selectra.net/energia/guida/confronto/migliore-offerta-luce"},
+    {"fornitore": "Alperia", "offerta": "Smile Easy Luce", "tipo_prezzo": "fisso 36 mesi", "prezzo_unitario": 0.147, "quota_fissa_mese": 9.10, "fonte": "https://luce-gas.it/confronto/offerte-luce"},
+    {"fornitore": "Pulsee", "offerta": "Luce RELAX Fix 60", "tipo_prezzo": "fisso 60 mesi", "prezzo_unitario": 0.1456, "quota_fissa_mese": 9.50, "fonte": "https://www.facile.it/energia-luce-gas/news/offerte-luce-prezzo-fisso-dicembre-2026.html"},
+    {"fornitore": "Octopus Energy", "offerta": "Fissa 12M", "tipo_prezzo": "fisso 12 mesi", "prezzo_unitario": 0.187, "quota_fissa_mese": 6.00, "scade": "2026-12-17", "fonte": "https://octopusenergy.it/le-nostre-tariffe"},
+    {"fornitore": "Eni Plenitude", "offerta": "Fixa Time 24 Click (con domiciliazione)", "tipo_prezzo": "fisso 24 mesi", "prezzo_unitario": 0.1411, "quota_fissa_mese": 12.00, "scade": "2026-12-15", "avviso": "Solo nuovi clienti, via comparatore; scade oggi", "fonte": "https://www.sostariffe.it/news/luce-e-gas-a-prezzi-super-convenienti-prorogata-lesclusiva-plenitude-su-sostariffe-it-411633/"},
+    {"fornitore": "Engie", "offerta": "Energia VedoChiaro (PUN + 0,008)", "tipo_prezzo": "indicizzato PUN", "indice": "PUN", "spread": 0.008, "quota_fissa_mese": 3.00, "scade": "2026-12-16", "fonte": "https://www.economyup.it/energia/tariffe-luce-pun-oggi-energia-vedochiaro-engie-dicembre-2026/"},
+    {"fornitore": "Sorgenia", "offerta": "Next Energy PUNtuale Luce (bonus 30 €)", "tipo_prezzo": "indicizzato PUN", "indice": "PUN", "spread": 0.010, "quota_fissa_mese": 5.20, "bonus_primo_anno": 30, "scade": "2026-12-17", "fonte": "https://www.hwupgrade.it/news/web/sorgenia-altri-sconti-in-bolletta-fino-a-100-euro-con-luce-e-gas-ecco-le-nuove-offerte_163520.html"},
+    {"fornitore": "Ajò Energia", "offerta": "Fisso 36", "tipo_prezzo": "fisso 36 mesi", "prezzo_unitario": 0.185, "quota_fissa_mese": 12.00, "fonte": "https://www.facile.it/energia-luce-gas/news/offerte-luce-prezzo-fisso-dicembre-2026.html"}
+  ],
+  "gas": [
+    {"fornitore": "Dufercoenergia", "offerta": "Evergreen FIX 24 Mesi", "tipo_prezzo": "fisso 24 mesi", "prezzo_unitario": 0.61, "quota_fissa_mese": 7.00, "avviso": "Fonte unica; segnalata penale di uscita: verificare", "fonte": "https://comparaoffertelucegas.it/offerte-gas-prezzo-fisso/"},
+    {"fornitore": "Octopus Energy", "offerta": "Fissa 12M", "tipo_prezzo": "fisso 12 mesi", "prezzo_unitario": 0.76, "quota_fissa_mese": 7.00, "scade": "2026-12-17", "fonte": "https://octopusenergy.it/le-nostre-tariffe"},
+    {"fornitore": "Engie", "offerta": "Energia VedoChiaro Gas (PSV + 0,035)", "tipo_prezzo": "indicizzato PSV", "indice": "PSV", "spread": 0.035, "quota_fissa_mese": 3.00, "fonte": "https://luce-gas.it/fornitori/engie/offerte"},
+    {"fornitore": "Alperia", "offerta": "Gas Home Promo (PSV + 0,16)", "tipo_prezzo": "indicizzato PSV", "indice": "PSV", "spread": 0.16, "quota_fissa_mese": 0.00, "fonte": "https://www.tariffo.it/gas/migliori-offerte"},
+    {"fornitore": "Eni Plenitude", "offerta": "Fixa Time 24 Click (con domiciliazione)", "tipo_prezzo": "fisso 24 mesi", "prezzo_unitario": 0.627, "quota_fissa_mese": 12.00, "scade": "2026-12-15", "avviso": "Solo nuovi clienti: sei già cliente gas Plenitude; scade oggi", "fonte": "https://www.sostariffe.it/news/luce-e-gas-a-prezzi-super-convenienti-prorogata-lesclusiva-plenitude-su-sostariffe-it-411633/"},
+    {"fornitore": "Eni Plenitude", "offerta": "Fixa Time 24 Gas (con domiciliazione)", "tipo_prezzo": "fisso 24 mesi", "prezzo_unitario": 0.722, "quota_fissa_mese": 12.00, "fonte": "https://luce-gas.it/fornitori/eni/prezzo-gas"},
+    {"fornitore": "Metamer", "offerta": "Blocco 36", "tipo_prezzo": "fisso 36 mesi", "prezzo_unitario": 0.725, "quota_fissa_mese": 12.00, "fonte": "https://www.facile.it/energia-luce-gas/news/offerte-gas-dicembre-2026.html"},
+    {"fornitore": "Iren", "offerta": "Gas fisso (dal 4/12)", "tipo_prezzo": "fisso", "prezzo_unitario": 0.76, "quota_fissa_mese": 12.00, "fonte": "https://luce-gas.it/confronto/migliore-offerta-gas"},
+    {"fornitore": "Edison", "offerta": "Dynamic Gas (PSV + 0,055)", "tipo_prezzo": "indicizzato PSV", "indice": "PSV", "spread": 0.055, "quota_fissa_mese": 8.25, "avviso": "Condizioni riferite al 18/11/2026", "fonte": "https://www.tomshw.it/altro/engie-o-edison-offerte-gas-quote-annue-e-rinnovo"}
+  ]
+}
