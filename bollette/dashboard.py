@@ -23,7 +23,7 @@ def _card(k, b):
 </div>"""
 
 
-def _tabella(c, fornitura, nota):
+def _tabella(c, fornitura, avviso):
     righe = []
     for r in c["righe"]:
         rs = r["risparmio_annuo"]
@@ -46,7 +46,7 @@ def _tabella(c, fornitura, nota):
                if best["attuale"] else
                f"Migliore: <b>{escape(best['fornitore'])} – {escape(best['offerta'])}</b>, "
                f"risparmio stimato {eur(best['risparmio_annuo'])}/anno.")
-    warn = f'<p class="warn">{escape(nota[nota.find("ATTENZIONE"):])}</p>' if "ATTENZIONE" in nota else ""
+    warn = f'<p class="warn">{escape(avviso)}</p>' if avviso else ""
     return f"""<section><h2>Confronto {NOMI[fornitura].lower()}</h2>
 <p class="muted">Consumo annuo usato: {c['consumo_annuo']} {c['unita']} · costo annuo della sola componente vendita
 (energia × consumo + quota fissa × 12).</p>
@@ -62,7 +62,7 @@ def genera(out_path):
     tot = sum(core.costo_mensile(b) for b in ultime.values())
     cards = "".join(_card(k, ultime.get(k)) for k in ("luce", "gas", "acqua"))
     confronti = "".join(
-        _tabella(core.confronto(db, off, k), k, db["forniture"][k].get("prezzo_nota", ""))
+        _tabella(core.confronto(db, off, k), k, core.avviso_condizioni(db["forniture"][k]))
         for k in ("luce", "gas"))
     storico = "".join(
         f"<tr><td>{NOMI[b['fornitura']]}</td><td>{escape(b['fornitore'])}</td><td>{b['periodo_da']} → {b['periodo_a']}</td>"

@@ -86,3 +86,18 @@ def soglia_convenienza(a, b):
     if dp <= 0 or df <= 0:
         return None
     return df / dp
+
+
+def avviso_condizioni(fornitura, oggi=None):
+    """Avviso se le condizioni economiche attuali sono scadute o in scadenza (60 giorni)."""
+    sc = fornitura.get("scadenza_condizioni")
+    if not sc:
+        return None
+    oggi = oggi or date.today()
+    gg = (_d(sc) - oggi).days
+    if gg <= 0:
+        return (f"ATTENZIONE: condizioni economiche scadute il {sc}. Il prezzo usato è quello vecchio: "
+                "verifica le nuove condizioni (lettera di rinnovo) e aggiorna i dati.")
+    if gg <= 60:
+        return f"Condizioni economiche in scadenza il {sc} (tra {gg} giorni): ricontrolla il confronto."
+    return None

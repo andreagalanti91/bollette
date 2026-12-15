@@ -2,12 +2,13 @@
 
   python -m bollette report              riepilogo spese + confronto mercato
   python -m bollette html [file]         genera la dashboard HTML (default: dashboard.html)
+  python -m bollette importa-pdf FILE.pdf [FILE.pdf ...]   (Acea luce, Eni gas)
   python -m bollette importa FILE --fornitore acea|eni|fiora [--importo 46.74]
 """
 import argparse
 import sys
 
-from . import core, dashboard, importa
+from . import core, dashboard, importa, importa_pdf
 
 NOMI = {"luce": "Luce", "gas": "Gas", "acqua": "Acqua"}
 
@@ -49,9 +50,9 @@ def cmd_report(_):
         else:
             print(f"  ★ Migliore: {best['fornitore']} – {best['offerta']} "
                   f"(risparmio stimato {eur(best['risparmio_annuo'])}/anno)\n")
-        nota = db["forniture"][k].get("prezzo_nota", "")
-        if "ATTENZIONE" in nota:
-            print("  ! " + nota[nota.find("ATTENZIONE"):] + "\n")
+        avviso = core.avviso_condizioni(db["forniture"][k])
+        if avviso:
+            print("  ! " + avviso + "\n")
 
 
 def cmd_html(a):
@@ -78,6 +79,31 @@ def cmd_importa(a):
     print(f"Importata: {b}")
 
 
+def cmd_importa_pdf(a):
+    db = core.load(core.BOLLETTE_FILE)
+    for path in a.files:
+        b, tariffa = importa_pdf.estrai(path)
+        b["id"] = f"{b['fornitore'].split()[0].lower()}-{b['numero']}"
+        b["fonte"] = "PDF bolletta"
+        old = next((x for x in db["bollette"] if x["id"] == b["id"]), None)
+        if old:
+            old.update({k: v for k, v in b.items() if k not in ("dettaglio",)})
+            print(f"Aggiornata: {b['id']}")
+        else:
+            db["bollette"].append(b)
+            print(f"Importata: {b['id']}  {b['periodo_da']} → {b['periodo_a']}  {eur(b['importo'])}")
+        f = db["forniture"][b["fornitura"]]
+        f["offerta"] = tariffa["offerta"]
+        f["prezzo_unitario"] = tariffa["prezzo_unitario"]
+        f["quota_fissa_mese"] = tariffa["quota_fissa_mese"]
+        f["scadenza_condizioni"] = tariffa["scadenza_condizioni"]
+        f["prezzo_nota"] = f"Dal box offerta della bolletta {b['numero']} (sconti inclusi)."
+        if tariffa.get("consumo_annuo_bolletta"):
+            f["consumo_annuo_stimato"] = tariffa["consumo_annuo_bolletta"]
+            f["consumo_annuo_nota"] = tariffa.get("consumo_annuo_nota", "")
+    core.save(core.BOLLETTE_FILE, db)
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(prog="bollette")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -85,6 +111,9 @@ def main(argv=None):
     h = sub.add_parser("html")
     h.add_argument("file", nargs="?", default=str(core.ROOT / "dashboard.html"))
     h.set_defaults(f=cmd_html)
+    ip = sub.add_parser("importa-pdf")
+    ip.add_argument("files", nargs="+")
+    ip.set_defaults(f=cmd_importa_pdf)
     i = sub.add_parser("importa")
     i.add_argument("file")
     i.add_argument("--fornitore", choices=sorted(importa.PARSER), required=True)

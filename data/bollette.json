@@ -8,12 +8,13 @@
       "codice": "POD IT001E41486659",
       "numero_utenza": "691432963",
       "unita": "kWh",
-      "consumo_annuo_stimato": 1650,
-      "consumo_annuo_nota": "Stima: 137 kWh (novembre) x 12. Da sostituire col dato annuo reale in bolletta.",
-      "prezzo_unitario": 0.1029,
-      "quota_fissa_mese": 12.00,
-      "prezzo_nota": "Ricavato dalla bolletta: 14,10 EUR / 137 kWh. Escluso dispacciamento (CDISPD 1,98 EUR).",
-      "confronta": true
+      "consumo_annuo_stimato": 694,
+      "consumo_annuo_nota": "635 kWh dal 01/01/2026 al 30/11/2026 (da bolletta), riportati a 12 mesi.",
+      "prezzo_unitario": 0.117642,
+      "quota_fissa_mese": 12.0,
+      "prezzo_nota": "Dal box offerta della bolletta 922606036786 (sconti inclusi).",
+      "confronta": true,
+      "scadenza_condizioni": "2027-10-31"
     },
     "gas": {
       "fornitore": "Eni Plenitude",
@@ -22,12 +23,13 @@
       "codice": "PDR 04180000104155",
       "numero_cliente": "900305647779",
       "unita": "Smc",
-      "consumo_annuo_stimato": 206,
-      "consumo_annuo_nota": "Somma storico mensile ott 2025 - set 2026 riportato in bolletta.",
-      "prezzo_unitario": 0.414,
-      "quota_fissa_mese": 6.00,
-      "prezzo_nota": "Ricavato dalla bolletta ago-set 2026: (14,07 - 12,00 fissi) / 5 Smc. Stima approssimata su pochi Smc. ATTENZIONE: nuove condizioni da rinnovo in vigore dal 01/12/2026, non ancora note.",
-      "confronta": true
+      "consumo_annuo_stimato": 207.0,
+      "consumo_annuo_nota": "Consumo degli ultimi 12 mesi riportato in bolletta.",
+      "prezzo_unitario": 0.414892,
+      "quota_fissa_mese": 6.0,
+      "prezzo_nota": "Dal box offerta della bolletta 2642574966 (sconti inclusi).",
+      "confronta": true,
+      "scadenza_condizioni": "2026-12-01"
     },
     "acqua": {
       "fornitore": "Acquedotto del Fiora",
@@ -49,20 +51,24 @@
       "emessa": "2026-12-08",
       "scadenza": "2026-12-28",
       "importo": 46.74,
-      "consumo": 137,
+      "consumo": 137.0,
       "unita": "kWh",
       "dettaglio": {
         "materia_energia": 28.08,
-        "di_cui_quota_fissa_vendita": 12.00,
-        "di_cui_energia": 14.10,
+        "di_cui_quota_fissa_vendita": 12.0,
+        "di_cui_energia": 14.1,
         "di_cui_dispacciamento": 1.98,
         "trasporto_contatore": 9.87,
         "oneri_sistema": 4.54,
         "imposte": 4.25
       },
-      "fasce": {"F1": 0.36, "F2": 0.33, "F3": 0.31},
+      "fasce": {
+        "F1": 0.36,
+        "F2": 0.33,
+        "F3": 0.31
+      },
       "pagamento": "domiciliazione",
-      "fonte": "Email Acea 12/12/2026 + bolletta web"
+      "fonte": "PDF bolletta"
     },
     {
       "id": "eni-2637135347",
@@ -79,12 +85,25 @@
       "tipo_lettura": "reale",
       "dettaglio": {
         "vendita": 14.07,
-        "di_cui_quota_fissa_vendita": 12.00,
-        "rete": 13.40,
+        "di_cui_quota_fissa_vendita": 12.0,
+        "rete": 13.4,
         "oneri_sistema": -3.18,
         "imposte": 1.03
       },
-      "storico_mensile_smc": {"2025-10": 4, "2025-11": 25, "2025-12": 51, "2026-01": 62, "2026-02": 25, "2026-03": 21, "2026-04": 6, "2026-05": 4, "2026-06": 1, "2026-07": 2, "2026-08": 2, "2026-09": 3},
+      "storico_mensile_smc": {
+        "2025-10": 4,
+        "2025-11": 25,
+        "2025-12": 51,
+        "2026-01": 62,
+        "2026-02": 25,
+        "2026-03": 21,
+        "2026-04": 6,
+        "2026-05": 4,
+        "2026-06": 1,
+        "2026-07": 2,
+        "2026-08": 2,
+        "2026-09": 3
+      },
       "pagamento": "domiciliazione",
       "fonte": "Email Eni 23/10/2026 + bolletta smart"
     },
@@ -97,10 +116,25 @@
       "periodo_a": "2026-06-15",
       "emessa": "2026-06-22",
       "scadenza": "2026-07-17",
-      "importo": 49.80,
+      "importo": 49.8,
       "consumo": 10,
       "unita": "mc",
       "fonte": "Email Fiora 24/06/2026 + bolletta interattiva"
+    },
+    {
+      "fornitura": "gas",
+      "fornitore": "Eni Plenitude",
+      "numero": "2642574966",
+      "periodo_da": "2026-10-01",
+      "periodo_a": "2026-11-30",
+      "emessa": "2026-12-02",
+      "scadenza": "2026-12-29",
+      "importo": 56.98,
+      "consumo": 30.0,
+      "unita": "Smc",
+      "consumo_stimato": 26.0,
+      "id": "eni-2642574966",
+      "fonte": "PDF bolletta"
     }
   ]
 }
