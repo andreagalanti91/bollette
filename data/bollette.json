@@ -14,7 +14,8 @@
       "quota_fissa_mese": 12.0,
       "prezzo_nota": "Dal box offerta della bolletta 922606036786 (sconti inclusi).",
       "confronta": true,
-      "scadenza_condizioni": "2027-10-31"
+      "scadenza_condizioni": "2027-10-31",
+      "oneri_recesso": "Non previsti"
     },
     "gas": {
       "fornitore": "Eni Plenitude",
@@ -29,7 +30,8 @@
       "quota_fissa_mese": 6.0,
       "prezzo_nota": "Dal box offerta della bolletta 2642574966 (sconti inclusi).",
       "confronta": true,
-      "scadenza_condizioni": "2026-12-01"
+      "scadenza_condizioni": "2026-12-01",
+      "oneri_recesso": "no"
     },
     "acqua": {
       "fornitore": "Acquedotto del Fiora",

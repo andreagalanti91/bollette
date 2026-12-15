@@ -1,76 +1,226 @@
 <!DOCTYPE html>
-<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Monitor bollette</title>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#06071a"><meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Bollette</title>
 <style>
-:root{--bg:#f7f7f5;--fg:#1d1d1b;--mut:#6b6b66;--line:#e3e2dd;--acc:#2f6f4f;--neg:#a23b2a;--card:#fff}
-@media (prefers-color-scheme:dark){:root{--bg:#161615;--fg:#ececea;--mut:#9a9a94;--line:#2c2c2a;--acc:#6fbf94;--neg:#e07a68;--card:#1f1f1d}}
-body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
-main{max-width:980px;margin:0 auto;padding:32px 20px 64px}
-h1{font-size:24px;margin:0 0 4px} h2{font-size:18px;margin:0 0 6px}
-.muted{color:var(--mut);font-size:13px} .kicker{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:20px 0 8px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
-.big{font-size:26px;font-weight:600;font-variant-numeric:tabular-nums;margin:4px 0}
-section{margin-top:36px} .verdict{margin:8px 0}
-table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:14px}
-th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-th{font-size:12px;color:var(--mut);font-weight:500} .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-tr.cur td{font-weight:600} .pos{color:var(--acc)} .neg{color:var(--neg)}
-.warn{color:var(--neg);font-size:13px} a{color:var(--acc)}
+:root{color-scheme:dark;
+  --label:#f1f3f7;--label2:#a3aab6;--label3:#8a91a0;
+  --line:rgba(255,255,255,.10);--line2:rgba(255,255,255,.18);
+  --glass:rgba(22,24,40,.52);--glass2:rgba(255,255,255,.06);
+  --tint:#8597ff;--tint-bg:rgba(133,151,255,.16);
+  --green:#3fd185;--green-bg:rgba(63,209,133,.14);--red:#ff7b70;--red-bg:rgba(255,123,112,.14);
+  --orange:#f5a23a;--orange-bg:rgba(245,162,58,.14);--yellow:#f5d63a;
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",system-ui,sans-serif;
+  --r-card:26px;--r-tile:16px}
+*{box-sizing:border-box}
+html{background:#06071a}
+body{margin:0;min-height:100vh;color:var(--label);font:400 15px/1.45 var(--font);letter-spacing:-.01em;-webkit-font-smoothing:antialiased;
+  -webkit-text-size-adjust:100%;background:#06071a}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(120% 70% at 10% -5%,#2a1f78 0%,transparent 55%),radial-gradient(90% 60% at 100% 40%,#0b2a63 0%,transparent 60%),
+  radial-gradient(80% 50% at 0% 100%,#3a1450 0%,transparent 60%)}
+b,.hnum,.tv,.li-v{font-variant-numeric:tabular-nums}
+main{max-width:1080px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+.top{display:flex;align-items:flex-end;justify-content:space-between;margin:6px 6px 14px}
+.top h1{margin:0;font:700 32px/1.05 var(--font);letter-spacing:-.04em}
+.top .meta{text-align:right}
+.glass{position:relative;background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.02)),var(--glass);
+  -webkit-backdrop-filter:blur(28px) saturate(170%);backdrop-filter:blur(28px) saturate(170%);
+  border:1px solid var(--line);border-radius:var(--r-card);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(255,255,255,.03),0 24px 60px -24px rgba(0,0,0,.7)}
+@media (prefers-reduced-transparency:reduce){.glass{background:#15172a;-webkit-backdrop-filter:none;backdrop-filter:none}}
+.lbl{font:500 12px/1.2 var(--font);color:var(--label3);letter-spacing:.01em}
+.meta{font-size:12.5px;color:var(--label3)}
+.muted{color:var(--label3);font-size:12.5px}
+.pos{color:var(--green)} .neg{color:var(--red)}
+a{color:var(--tint);text-decoration:none}
+.hero{padding:22px 22px 20px;margin-bottom:14px}
+.hnum{font:700 clamp(40px,12vw,56px)/1.05 var(--font);letter-spacing:-.045em;margin:6px 0 4px}
+.sub{color:var(--label2);font-size:13.5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{padding:7px 12px;border-radius:999px;background:var(--glass2);border:1px solid var(--line);font:500 12.5px/1 var(--font);color:var(--label2)}
+.chip.warn{background:var(--orange-bg);color:var(--orange);border-color:transparent}
+.chip.ok{background:var(--green-bg);color:var(--green);border-color:transparent}
+.grid{display:grid;gap:14px}
+@media (min-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid .card:last-child:nth-child(odd){grid-column:1/-1}}
+.card{padding:18px}
+.ch{display:flex;align-items:center;gap:12px}
+.ct{flex:1;min-width:0}
+.cn{font:650 18px/1.2 var(--font);letter-spacing:-.02em;margin-top:2px}
+.ct .meta{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ico{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;flex:none;border:1px solid var(--line)}
+.ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
+.ico.sm{width:34px;height:34px;border-radius:11px}.ico.sm svg{width:18px;height:18px}
+.ico.luce{color:var(--yellow);background:rgba(245,214,58,.12)}
+.ico.gas{color:var(--orange);background:var(--orange-bg)}
+.ico.acqua{color:#5fc8ff;background:rgba(95,200,255,.12)}
+.grade{width:52px;height:52px;border-radius:18px;display:grid;place-items:center;font:750 28px/1 var(--font);flex:none;
+  border:1px solid var(--line2);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+.gA{color:var(--green);background:var(--green-bg)}.gB{color:#9be36d;background:rgba(155,227,109,.14)}
+.gC{color:var(--yellow);background:rgba(245,214,58,.13)}.gD{color:var(--orange);background:var(--orange-bg)}
+.gE{color:var(--red);background:var(--red-bg)}.gN{color:var(--label3);background:var(--glass2)}
+.judg{margin:12px 2px;color:var(--label2);font-size:13.5px}
+.prov{display:inline-block;margin-left:4px;padding:2px 8px;border-radius:999px;background:var(--orange-bg);color:var(--orange);font-size:11.5px;font-weight:600}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tile{padding:12px 13px;border-radius:var(--r-tile);background:var(--glass2);border:1px solid var(--line);min-width:0}
+.tv{font:650 19px/1.25 var(--font);letter-spacing:-.025em;margin:3px 0 1px}
+.when{margin-top:10px;padding:14px;border-radius:var(--r-tile);border:1px solid var(--line)}
+.when.u-alta{background:var(--red-bg);border-color:rgba(255,123,112,.3)}
+.when.u-media{background:var(--orange-bg);border-color:rgba(245,162,58,.28)}
+.when.u-bassa{background:var(--green-bg);border-color:rgba(63,209,133,.24)}
+.wq{font:700 20px/1.2 var(--font);letter-spacing:-.025em;margin:2px 0 4px}
+.u-alta .wq{color:var(--red)}.u-media .wq{color:var(--orange)}.u-bassa .wq{color:var(--green)}
+.when p{margin:0;color:var(--label2);font-size:13.5px}
+.alt{margin-top:10px;padding:14px;border-radius:var(--r-tile);background:var(--tint-bg);border:1px solid rgba(133,151,255,.25)}
+.alt .row{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-weight:600;margin:3px 0 2px}
+.alt .row b{white-space:nowrap}
+.note{font-size:12px;margin-top:6px}.warn{color:var(--orange)}
+h2{font:650 13px/1 var(--font);color:var(--label3);text-transform:uppercase;letter-spacing:.06em;margin:28px 8px 10px}
+.list{padding:4px 0;overflow:hidden}
+.sh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:14px 18px 8px}
+.sh h3{margin:0;font:650 17px/1.2 var(--font);letter-spacing:-.02em}
+ul{list-style:none;margin:0;padding:0}
+li{display:flex;align-items:center;gap:12px;padding:12px 18px;border-top:1px solid var(--line)}
+li.is-cur{background:rgba(255,255,255,.05)}
+.list>ul>li:first-child{border-top:0}
+.sh+ul>li:first-child{border-top:1px solid var(--line)}
+.li-main{flex:1;min-width:0}.li-t{font-weight:600}
+.li-r{text-align:right;flex:none}.li-v{font-weight:650}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--tint-bg);color:var(--tint);font-size:11.5px;font-weight:600}
+.lists{display:grid;gap:14px}
+@media (min-width:760px){.lists{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.foot{margin:24px 8px 0;color:var(--label3);font-size:12px;line-height:1.5}
+.foot p{margin:6px 0}
 </style></head><body><main>
-<h1>Monitor bollette</h1>
-<div class="muted">Prezzi di mercato aggiornati al 2026-12-15 · spesa media mensile (ultimi periodi): <b>90,66 €</b></div>
-<div class="cards"><div class="card">
-  <div class="kicker">Luce · Acea Energia</div>
-  <div class="big">46,74 €</div>
-  <div class="muted">2026-11-01 → 2026-11-30 · 137 kWh</div>
-  <div class="muted">≈ 46,74 € / mese · scadenza 2026-12-28</div>
-</div><div class="card">
-  <div class="kicker">Gas · Eni Plenitude</div>
-  <div class="big">56,98 €</div>
-  <div class="muted">2026-10-01 → 2026-11-30 · 30 Smc</div>
-  <div class="muted">≈ 28,02 € / mese · scadenza 2026-12-29</div>
-</div><div class="card">
-  <div class="kicker">Acqua · Acquedotto del Fiora</div>
-  <div class="big">49,80 €</div>
-  <div class="muted">2026-03-14 → 2026-06-15 · 10 mc</div>
-  <div class="muted">≈ 15,89 € / mese · scadenza 2026-07-17</div>
-</div></div>
-<section><h2>Confronto luce</h2>
-<p class="muted">Consumo annuo usato: 694 kWh · costo annuo della sola componente vendita
-(energia × consumo + quota fissa × 12).</p>
-<p class="verdict">Migliore: <b>Engie – Energia PuntoFisso 24 mesi</b>, risparmio stimato 31,99 €/anno.</p>
-<table><thead><tr><th>Fornitore</th><th>Offerta</th><th class="n">€/kWh</th><th class="n">Fisso/mese</th>
-<th class="n">Costo annuo</th><th class="n">Risparmio vs attuale</th><th></th></tr></thead>
-<tbody><tr><td>Engie</td><td>Energia PuntoFisso 24 mesi</td>
-<td class="n">0,1580</td><td class="n">7,00 €</td>
-<td class="n">193,65 €</td><td class="n"><span class="pos">+31,99 €</span></td><td><a href="https://selectra.net/energia/guida/confronto/migliore-offerta-luce">fonte</a></td></tr><tr><td>Pulsee</td><td>Luce RELAX Fix 60</td>
-<td class="n">0,1456</td><td class="n">9,50 €</td>
-<td class="n">215,05 €</td><td class="n"><span class="pos">+10,60 €</span></td><td><a href="https://www.facile.it/energia-luce-gas/news/offerte-luce-prezzo-fisso-dicembre-2026.html">fonte</a></td></tr><tr class="cur"><td>Acea Energia</td><td>Acea Energia Fix (ATTUALE)</td>
-<td class="n">0,1176</td><td class="n">12,00 €</td>
-<td class="n">225,64 €</td><td class="n">—</td><td>bolletta</td></tr><tr><td>Ajò Energia</td><td>Fisso 36</td>
-<td class="n">0,1850</td><td class="n">12,00 €</td>
-<td class="n">272,39 €</td><td class="n"><span class="neg">−46,75 €</span></td><td><a href="https://www.facile.it/energia-luce-gas/news/offerte-luce-prezzo-fisso-dicembre-2026.html">fonte</a></td></tr></tbody></table></section><section><h2>Confronto gas</h2>
-<p class="muted">Consumo annuo usato: 207.0 Smc · costo annuo della sola componente vendita
-(energia × consumo + quota fissa × 12).</p>
-<p class="verdict">La tariffa attuale è la più conveniente tra quelle confrontate.</p>
-<table><thead><tr><th>Fornitore</th><th>Offerta</th><th class="n">€/Smc</th><th class="n">Fisso/mese</th>
-<th class="n">Costo annuo</th><th class="n">Risparmio vs attuale</th><th></th></tr></thead>
-<tbody><tr class="cur"><td>Eni Plenitude</td><td>Fixa Time Gas Smart (ATTUALE)</td>
-<td class="n">0,4149</td><td class="n">6,00 €</td>
-<td class="n">157,88 €</td><td class="n">—</td><td>bolletta</td></tr><tr><td>Dufercoenergia</td><td>Evergreen FIX 24 Mesi<div class="warn">Dato da verificare: penale di uscita segnalata</div></td>
-<td class="n">0,6100</td><td class="n">7,00 €</td>
-<td class="n">210,27 €</td><td class="n"><span class="neg">−52,39 €</span></td><td><a href="https://comparaoffertelucegas.it/offerte-gas-prezzo-fisso/">fonte</a></td></tr><tr><td>Eni Plenitude</td><td>Fixa Black Friday Gas (RID)</td>
-<td class="n">0,7220</td><td class="n">12,00 €</td>
-<td class="n">293,45 €</td><td class="n"><span class="neg">−135,57 €</span></td><td><a href="https://www.facile.it/energia-luce-gas/news/offerte-gas-dicembre-2026.html">fonte</a></td></tr><tr><td>Metamer</td><td>Blocco 36</td>
-<td class="n">0,7250</td><td class="n">12,00 €</td>
-<td class="n">294,07 €</td><td class="n"><span class="neg">−136,19 €</span></td><td><a href="https://www.facile.it/energia-luce-gas/news/offerte-gas-dicembre-2026.html">fonte</a></td></tr><tr><td>Iren</td><td>Offerta gas fissa (dal 4/12)</td>
-<td class="n">0,7600</td><td class="n">12,00 €</td>
-<td class="n">301,32 €</td><td class="n"><span class="neg">−143,44 €</span></td><td><a href="https://luce-gas.it/confronto/migliore-offerta-gas">fonte</a></td></tr><tr><td>Lene</td><td>Leggera Gas 24</td>
-<td class="n">0,8100</td><td class="n">n.d.</td>
-<td class="n">167,67 €</td><td class="n">dati incompleti</td><td><a href="https://selectra.net/energia/guida/confronto/tariffe-luce-gas">fonte</a></td></tr></tbody></table></section>
-<section><h2>Storico bollette</h2>
-<table><thead><tr><th>Tipo</th><th>Fornitore</th><th>Periodo</th><th class="n">Consumo</th><th class="n">Importo</th><th>Scadenza</th></tr></thead>
-<tbody><tr><td>Luce</td><td>Acea Energia</td><td>2026-11-01 → 2026-11-30</td><td class='n'>137 kWh</td><td class='n'>46,74 €</td><td>2026-12-28</td></tr><tr><td>Gas</td><td>Eni Plenitude</td><td>2026-10-01 → 2026-11-30</td><td class='n'>30 Smc</td><td class='n'>56,98 €</td><td>2026-12-29</td></tr><tr><td>Gas</td><td>Eni Plenitude</td><td>2026-08-01 → 2026-09-30</td><td class='n'>5 Smc</td><td class='n'>30,34 €</td><td>2026-11-06</td></tr><tr><td>Acqua</td><td>Acquedotto del Fiora</td><td>2026-03-14 → 2026-06-15</td><td class='n'>10 mc</td><td class='n'>49,80 €</td><td>2026-07-17</td></tr></tbody></table></section>
-<p class="muted" style="margin-top:24px">Prezzi della sola componente vendita (energia + quota fissa di commercializzazione), dichiarati dai comparatori. Trasporto, oneri e imposte sono regolati e uguali per tutti i fornitori, quindi esclusi dal confronto. Verificare sempre la scheda sintetica dell&#x27;offerta prima di cambiare. L'acqua non è confrontata: gestore unico.</p>
+<div class="top"><h1>Bollette</h1><div class="meta">prezzi di mercato<br>al 15/12/2026</div></div>
+<section class="glass hero">
+  <div class="lbl">spesa media mensile</div>
+  <div class="hnum">90,66 €</div>
+  <div class="sub">luce, gas e acqua · ultimi periodi fatturati</div>
+  <div class="chips">
+    <span class="chip warn">2 azioni da fare</span>
+    <span class="chip">fino a 32 €/anno risparmiabili</span>
+  </div>
+</section>
+<div class="grid"><article class="glass card">
+  <header class="ch">
+    <span class="ico luce"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12L13 2Z"/></svg></span>
+    <div class="ct"><div class="lbl">Luce</div><div class="cn">Acea Energia</div><div class="meta">Acea Energia Fix</div></div>
+    <div class="grade gC" title="Nella media: si può risparmiare">C</div>
+  </header>
+  <div class="judg">Nella media: si può risparmiare </div>
+  <div class="tiles">
+    <div class="tile"><div class="lbl">ultima bolletta</div><div class="tv">46,74 €</div><div class="meta">01/11/2026 → 30/11/2026</div></div>
+    <div class="tile"><div class="lbl">prezzo attuale</div><div class="tv">0,1176</div><div class="meta">€/kWh + 12,00 €/mese</div></div>
+    <div class="tile"><div class="lbl">costo annuo vendita</div><div class="tv">226 €</div><div class="meta">694 kWh/anno</div></div>
+    <div class="tile"><div class="lbl">condizioni fino al</div><div class="tv ">31/10/2027</div><div class="meta">recesso: Non previsti</div></div>
+  </div>
+  <div class="when u-media">
+    <div class="lbl">quando cambiare</div>
+    <div class="wq">Adesso</div>
+    <p>Puoi cambiare subito: risparmi circa 32 €/anno e non ci sono penali di recesso.</p>
+  </div>
+  <div class="alt">
+  <div class="lbl">migliore alternativa oggi</div>
+  <div class="row"><span>Engie · Energia PuntoFisso 24 mesi</span><b class="pos">−32 €/anno</b></div>
+  <div class="meta">0,1580 €/kWh · fisso 7,00 €/mese · 194 €/anno</div>
+</div>
+</article><article class="glass card">
+  <header class="ch">
+    <span class="ico gas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22c4 0 7-2.8 7-6.8 0-3.9-3-6.4-4.4-9.7-.4 2-1.5 3.3-2.6 3.9C11.5 6.8 10.4 4 8.7 2 9 6.5 5 9.6 5 15.2 5 19.2 8 22 12 22Z"/></svg></span>
+    <div class="ct"><div class="lbl">Gas</div><div class="cn">Eni Plenitude</div><div class="meta">Fixa Time Gas Smart</div></div>
+    <div class="grade gA" title="Ottima: la più conveniente del mercato">A</div>
+  </header>
+  <div class="judg">Ottima: la più conveniente del mercato <span class="prov">provvisorio</span></div>
+  <div class="tiles">
+    <div class="tile"><div class="lbl">ultima bolletta</div><div class="tv">56,98 €</div><div class="meta">01/10/2026 → 30/11/2026</div></div>
+    <div class="tile"><div class="lbl">prezzo attuale</div><div class="tv">0,4149</div><div class="meta">€/Smc + 6,00 €/mese</div></div>
+    <div class="tile"><div class="lbl">costo annuo vendita</div><div class="tv">158 €</div><div class="meta">207 Smc/anno</div></div>
+    <div class="tile"><div class="lbl">condizioni fino al</div><div class="tv neg">01/12/2026</div><div class="meta">recesso: no</div></div>
+  </div>
+  <div class="when u-alta">
+    <div class="lbl">quando cambiare</div>
+    <div class="wq">Adesso</div>
+    <p>Condizioni scadute il 01/12/2026: il prezzo cambia. Recupera la lettera di rinnovo e ricalcola il confronto; se il nuovo prezzo supera il mercato, cambia subito.</p>
+  </div>
+  <div class="alt">
+  <div class="lbl">migliore alternativa oggi</div>
+  <div class="row"><span>Dufercoenergia · Evergreen FIX 24 Mesi</span><b class="neg">+52 €/anno</b></div>
+  <div class="meta">0,6100 €/Smc · fisso 7,00 €/mese · 210 €/anno</div><div class="note warn">Dato da verificare: penale di uscita segnalata</div>
+</div>
+</article><article class="glass card">
+  <header class="ch">
+    <span class="ico acqua"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5S5.5 9.6 5.5 14.4a6.5 6.5 0 0 0 13 0C18.5 9.6 12 2.5 12 2.5Z"/></svg></span>
+    <div class="ct"><div class="lbl">Acqua</div><div class="cn">Acquedotto del Fiora</div><div class="meta">Gestore unico: solo monitoraggio</div></div>
+    <div class="grade gN">—</div>
+  </header>
+  <div class="tiles" style="margin-top:12px">
+    <div class="tile"><div class="lbl">ultima bolletta</div><div class="tv">49,80 €</div><div class="meta">14/03/2026 → 15/06/2026</div></div>
+    <div class="tile"><div class="lbl">al mese</div><div class="tv">15,89 €</div><div class="meta">10 mc nel periodo</div></div>
+  </div>
+</article></div>
+<h2>Confronto con il mercato</h2>
+<div class="lists"><section class="glass list">
+  <div class="sh"><h3>Luce</h3><span class="meta">costo annuo · 694 kWh</span></div>
+  <ul><li class="">
+  <div class="li-main"><div class="li-t"><a href="https://selectra.net/energia/guida/confronto/migliore-offerta-luce" target="_blank" rel="noopener">Engie</a></div><div class="meta">Energia PuntoFisso 24 mesi</div>
+  <div class="meta">0,1580 €/kWh · fisso 7,00 €/mese</div></div>
+  <div class="li-r"><div class="li-v">194 €</div><b class="pos">−32 €</b></div>
+</li><li class="">
+  <div class="li-main"><div class="li-t"><a href="https://www.facile.it/energia-luce-gas/news/offerte-luce-prezzo-fisso-dicembre-2026.html" target="_blank" rel="noopener">Pulsee</a></div><div class="meta">Luce RELAX Fix 60</div>
+  <div class="meta">0,1456 €/kWh · fisso 9,50 €/mese</div></div>
+  <div class="li-r"><div class="li-v">215 €</div><b class="pos">−11 €</b></div>
+</li><li class="is-cur">
+  <div class="li-main"><div class="li-t">Acea Energia</div><div class="meta">Acea Energia Fix</div>
+  <div class="meta">0,1176 €/kWh · fisso 12,00 €/mese</div></div>
+  <div class="li-r"><div class="li-v">226 €</div><span class="pill">attuale</span></div>
+</li><li class="">
+  <div class="li-main"><div class="li-t"><a href="https://www.facile.it/energia-luce-gas/news/offerte-luce-prezzo-fisso-dicembre-2026.html" target="_blank" rel="noopener">Ajò Energia</a></div><div class="meta">Fisso 36</div>
+  <div class="meta">0,1850 €/kWh · fisso 12,00 €/mese</div></div>
+  <div class="li-r"><div class="li-v">272 €</div><b class="neg">+47 €</b></div>
+</li></ul>
+</section><section class="glass list">
+  <div class="sh"><h3>Gas</h3><span class="meta">costo annuo · 207 Smc</span></div>
+  <ul><li class="is-cur">
+  <div class="li-main"><div class="li-t">Eni Plenitude</div><div class="meta">Fixa Time Gas Smart</div>
+  <div class="meta">0,4149 €/Smc · fisso 6,00 €/mese</div></div>
+  <div class="li-r"><div class="li-v">158 €</div><span class="pill">attuale</span></div>
+</li><li class="">
+  <div class="li-main"><div class="li-t"><a href="https://comparaoffertelucegas.it/offerte-gas-prezzo-fisso/" target="_blank" rel="noopener">Dufercoenergia</a></div><div class="meta">Evergreen FIX 24 Mesi</div>
+  <div class="meta">0,6100 €/Smc · fisso 7,00 €/mese</div></div>
+  <div class="li-r"><div class="li-v">210 €</div><b class="neg">+52 €</b></div>
+</li><li class="">
+  <div class="li-main"><div class="li-t"><a href="https://www.facile.it/energia-luce-gas/news/offerte-gas-dicembre-2026.html" target="_blank" rel="noopener">Eni Plenitude</a></div><div class="meta">Fixa Black Friday Gas (RID)</div>
+  <div class="meta">0,7220 €/Smc · fisso 12,00 €/mese</div></div>
+  <div class="li-r"><div class="li-v">293 €</div><b class="neg">+136 €</b></div>
+</li><li class="">
+  <div class="li-main"><div class="li-t"><a href="https://www.facile.it/energia-luce-gas/news/offerte-gas-dicembre-2026.html" target="_blank" rel="noopener">Metamer</a></div><div class="meta">Blocco 36</div>
+  <div class="meta">0,7250 €/Smc · fisso 12,00 €/mese</div></div>
+  <div class="li-r"><div class="li-v">294 €</div><b class="neg">+136 €</b></div>
+</li><li class="">
+  <div class="li-main"><div class="li-t"><a href="https://luce-gas.it/confronto/migliore-offerta-gas" target="_blank" rel="noopener">Iren</a></div><div class="meta">Offerta gas fissa (dal 4/12)</div>
+  <div class="meta">0,7600 €/Smc · fisso 12,00 €/mese</div></div>
+  <div class="li-r"><div class="li-v">301 €</div><b class="neg">+143 €</b></div>
+</li><li class="">
+  <div class="li-main"><div class="li-t"><a href="https://selectra.net/energia/guida/confronto/tariffe-luce-gas" target="_blank" rel="noopener">Lene</a></div><div class="meta">Leggera Gas 24</div>
+  <div class="meta">0,8100 €/Smc · fisso n.d./mese</div></div>
+  <div class="li-r"><div class="li-v">168 €</div><span class="muted">dati incompleti</span></div>
+</li></ul>
+</section></div>
+<h2>Storico</h2>
+<section class="glass list"><ul><li><span class="ico sm luce"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12L13 2Z"/></svg></span>
+<div class="li-main"><div class="li-t">Acea Energia</div><div class="meta">01/11/2026 → 30/11/2026 · 137 kWh</div></div>
+<div class="li-r"><div class="li-v">46,74 €</div><div class="meta">scad. 28/12/2026</div></div></li><li><span class="ico sm gas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22c4 0 7-2.8 7-6.8 0-3.9-3-6.4-4.4-9.7-.4 2-1.5 3.3-2.6 3.9C11.5 6.8 10.4 4 8.7 2 9 6.5 5 9.6 5 15.2 5 19.2 8 22 12 22Z"/></svg></span>
+<div class="li-main"><div class="li-t">Eni Plenitude</div><div class="meta">01/10/2026 → 30/11/2026 · 30 Smc</div></div>
+<div class="li-r"><div class="li-v">56,98 €</div><div class="meta">scad. 29/12/2026</div></div></li><li><span class="ico sm gas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22c4 0 7-2.8 7-6.8 0-3.9-3-6.4-4.4-9.7-.4 2-1.5 3.3-2.6 3.9C11.5 6.8 10.4 4 8.7 2 9 6.5 5 9.6 5 15.2 5 19.2 8 22 12 22Z"/></svg></span>
+<div class="li-main"><div class="li-t">Eni Plenitude</div><div class="meta">01/08/2026 → 30/09/2026 · 5 Smc</div></div>
+<div class="li-r"><div class="li-v">30,34 €</div><div class="meta">scad. 06/11/2026</div></div></li><li><span class="ico sm acqua"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5S5.5 9.6 5.5 14.4a6.5 6.5 0 0 0 13 0C18.5 9.6 12 2.5 12 2.5Z"/></svg></span>
+<div class="li-main"><div class="li-t">Acquedotto del Fiora</div><div class="meta">14/03/2026 → 15/06/2026 · 10 mc</div></div>
+<div class="li-r"><div class="li-v">49,80 €</div><div class="meta">scad. 17/07/2026</div></div></li></ul></section>
+<div class="foot">
+<p><b>Rating</b> = costo annuo attuale ÷ migliore offerta: <b>A</b> ottima · <b>B</b> buona · <b>C</b> nella media · <b>D</b> cara · <b>E</b> molto cara.</p>
+<p>Prezzi della sola componente vendita (energia + quota fissa di commercializzazione), dichiarati dai comparatori. Trasporto, oneri e imposte sono regolati e uguali per tutti i fornitori, quindi esclusi dal confronto. Verificare sempre la scheda sintetica dell&#x27;offerta prima di cambiare. "Quando cambiare" tiene conto di 60 giorni per completare il cambio e di una soglia di 25 €/anno di risparmio.</p>
+</div>
 </main></body></html>

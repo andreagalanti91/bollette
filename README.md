@@ -22,3 +22,12 @@ Se le condizioni economiche sono scadute o scadono entro 60 giorni, report e das
 Il confronto considera solo la componente vendita (prezzo × consumo annuo + quota fissa × 12):
 trasporto, oneri di sistema e imposte sono regolati e uguali per tutti i fornitori.
 L'acqua è solo monitorata (gestore unico).
+
+## Rating e quando cambiare
+
+Ogni tariffa riceve un voto da A a E: costo annuo attuale ÷ migliore offerta di mercato
+(A ≤ 1,00 · B ≤ 1,10 · C ≤ 1,25 · D ≤ 1,50 · E oltre). "Quando cambiare" è:
+- **Adesso** se le condizioni sono scadute, o se il risparmio supera 25 €/anno e non ci sono penali di recesso;
+- altrimenti la data entro cui rifare il confronto: 60 giorni prima della scadenza delle condizioni.
+
+La dashboard è mobile first, tema scuro "liquid glass" ripreso dal progetto radar.

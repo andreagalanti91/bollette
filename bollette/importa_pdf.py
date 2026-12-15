@@ -55,6 +55,7 @@ def acea(t):
         "quota_fissa_mese": _f(r"di cui spesa per vendita energia elettrica\s+1 mese\s+([\d,]+)", t, _num),
         "scadenza_condizioni": _data_breve(_f(r"Data scadenza condizioni economiche\s+(\d\d/\d\d/\d{4})", t)),
         "consumo_annuo_bolletta": None,
+        "oneri_recesso": _f(r"Oneri di recesso anticipato\s+(.+?)\s*\n", t, None, False),
     }
     m = re.search(r"Consumo annuo aggiornato\s+([\d.,]+) kWh", t)
     if m:
@@ -98,6 +99,7 @@ def eni(t):
         "scadenza_condizioni": _data_breve(_f(r"Validità condizioni economiche: dal \S+ al (\d\d/\d\d/\d{4})", t)),
         "consumo_annuo_bolletta": _f(r"In un anno hai consumato (\d+) Smc", t, _num, False),
         "consumo_annuo_nota": "Consumo degli ultimi 12 mesi riportato in bolletta.",
+        "oneri_recesso": _f(r"Oneri di recesso: (\w+)", t, None, False),
     }
     return bolletta, tariffa
 

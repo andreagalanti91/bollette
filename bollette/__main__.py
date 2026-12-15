@@ -44,6 +44,12 @@ def cmd_report(_):
             pf = f"{r['prezzo_unitario']:.4f} €/{c['unita']}" if r["prezzo_unitario"] is not None else "n.d."
             print(f" {mark} {r['fornitore'][:14]:14} {r['offerta'][:34]:34} {pf:>15}  "
                   f"fisso {eur(r['quota_fissa_mese']):>8}/mese  {eur(r['costo_annuo']):>10}/anno  {rs_s}")
+        v = core.valuta(db, off, k)
+        mb = v["migliore"]
+        print(f"  RATING {v['voto']}{' (provvisorio)' if v['provvisorio'] else ''} – {v['giudizio']}")
+        print(f"  Quando cambiare: {v['quando']} – {v['azione']}")
+        if mb:
+            print(f"  Migliore alternativa oggi: {mb['fornitore']} – {mb['offerta']} ({eur(mb['costo_annuo'])}/anno)")
         best = c["migliore"]
         if best["attuale"]:
             print(f"  ✔ La tariffa attuale resta la più conveniente.\n")
@@ -97,6 +103,8 @@ def cmd_importa_pdf(a):
         f["prezzo_unitario"] = tariffa["prezzo_unitario"]
         f["quota_fissa_mese"] = tariffa["quota_fissa_mese"]
         f["scadenza_condizioni"] = tariffa["scadenza_condizioni"]
+        if tariffa.get("oneri_recesso"):
+            f["oneri_recesso"] = tariffa["oneri_recesso"].strip()
         f["prezzo_nota"] = f"Dal box offerta della bolletta {b['numero']} (sconti inclusi)."
         if tariffa.get("consumo_annuo_bolletta"):
             f["consumo_annuo_stimato"] = tariffa["consumo_annuo_bolletta"]
