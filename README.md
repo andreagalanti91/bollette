@@ -40,3 +40,11 @@ La dashboard è mobile first, tema scuro "liquid glass" ripreso dal progetto rad
 - Indicizzate: indice (PUN/PSV dell'ultimo mese) + spread; mostrate con "~" ed escluse dalla "migliore alternativa".
 - "Migliore alternativa" = solo prezzo fisso, dati completi e nessun avviso (penali, solo nuovi clienti, dati vecchi).
 - Il report mostra anche la sensibilità ai consumi: con quali consumi annui conviene cambiare.
+
+## Online (GitHub Pages)
+
+`.github/workflows/pages.yml` genera la dashboard e la pubblica su GitHub Pages a ogni push su `main`,
+il 1° di ogni mese e a richiesta (Actions → "Dashboard su GitHub Pages" → Run workflow).
+Una volta sola: Settings → Pages → Source: **GitHub Actions**. Su repository privato Pages richiede un piano
+GitHub a pagamento (Pro), e il sito pubblicato è comunque raggiungibile da chiunque abbia il link
+(non contiene nome, indirizzo, POD/PDR o numeri cliente; ha `noindex`).
