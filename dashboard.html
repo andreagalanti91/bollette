@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Monitor bollette</title>
+<style>
+:root{--bg:#f7f7f5;--fg:#1d1d1b;--mut:#6b6b66;--line:#e3e2dd;--acc:#2f6f4f;--neg:#a23b2a;--card:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#161615;--fg:#ececea;--mut:#9a9a94;--line:#2c2c2a;--acc:#6fbf94;--neg:#e07a68;--card:#1f1f1d}}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:980px;margin:0 auto;padding:32px 20px 64px}
+h1{font-size:24px;margin:0 0 4px} h2{font-size:18px;margin:0 0 6px}
+.muted{color:var(--mut);font-size:13px} .kicker{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:20px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.big{font-size:26px;font-weight:600;font-variant-numeric:tabular-nums;margin:4px 0}
+section{margin-top:36px} .verdict{margin:8px 0}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:14px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12px;color:var(--mut);font-weight:500} .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.cur td{font-weight:600} .pos{color:var(--acc)} .neg{color:var(--neg)}
+.warn{color:var(--neg);font-size:13px} a{color:var(--acc)}
+</style></head><body><main>
+<h1>Monitor bollette</h1>
+<div class="muted">Prezzi di mercato aggiornati al 2026-12-15 · spesa media mensile (ultimi periodi): <b>77,55 €</b></div>
+<div class="cards"><div class="card">
+  <div class="kicker">Luce · Acea Energia</div>
+  <div class="big">46,74 €</div>
+  <div class="muted">2026-11-01 → 2026-11-30 · 137 kWh</div>
+  <div class="muted">≈ 46,74 € / mese · scadenza 2026-12-28</div>
+</div><div class="card">
+  <div class="kicker">Gas · Eni Plenitude</div>
+  <div class="big">30,34 €</div>
+  <div class="muted">2026-08-01 → 2026-09-30 · 5 Smc</div>
+  <div class="muted">≈ 14,92 € / mese · scadenza 2026-11-06</div>
+</div><div class="card">
+  <div class="kicker">Acqua · Acquedotto del Fiora</div>
+  <div class="big">49,80 €</div>
+  <div class="muted">2026-03-14 → 2026-06-15 · 10 mc</div>
+  <div class="muted">≈ 15,89 € / mese · scadenza 2026-07-17</div>
+</div></div>
+<section><h2>Confronto luce</h2>
+<p class="muted">Consumo annuo usato: 1650 kWh · costo annuo della sola componente vendita
+(energia × consumo + quota fissa × 12).</p>
+<p class="verdict">La tariffa attuale è la più conveniente tra quelle confrontate.</p>
+<table><thead><tr><th>Fornitore</th><th>Offerta</th><th class="n">€/kWh</th><th class="n">Fisso/mese</th>
+<th class="n">Costo annuo</th><th class="n">Risparmio vs attuale</th><th></th></tr></thead>
+<tbody><tr class="cur"><td>Acea Energia</td><td>Acea Energia Fix (ATTUALE)</td>
+<td class="n">0,1029</td><td class="n">12,00 €</td>
+<td class="n">313,78 €</td><td class="n">—</td><td>bolletta</td></tr><tr><td>Engie</td><td>Energia PuntoFisso 24 mesi</td>
+<td class="n">0,1580</td><td class="n">7,00 €</td>
+<td class="n">344,70 €</td><td class="n"><span class="neg">−30,92 €</span></td><td><a href="https://selectra.net/energia/guida/confronto/migliore-offerta-luce">fonte</a></td></tr><tr><td>Pulsee</td><td>Luce RELAX Fix 60</td>
+<td class="n">0,1456</td><td class="n">9,50 €</td>
+<td class="n">354,24 €</td><td class="n"><span class="neg">−40,46 €</span></td><td><a href="https://www.facile.it/energia-luce-gas/news/offerte-luce-prezzo-fisso-dicembre-2026.html">fonte</a></td></tr><tr><td>Ajò Energia</td><td>Fisso 36</td>
+<td class="n">0,1850</td><td class="n">12,00 €</td>
+<td class="n">449,25 €</td><td class="n"><span class="neg">−135,47 €</span></td><td><a href="https://www.facile.it/energia-luce-gas/news/offerte-luce-prezzo-fisso-dicembre-2026.html">fonte</a></td></tr></tbody></table></section><section><h2>Confronto gas</h2>
+<p class="muted">Consumo annuo usato: 206 Smc · costo annuo della sola componente vendita
+(energia × consumo + quota fissa × 12).</p>
+<p class="verdict">La tariffa attuale è la più conveniente tra quelle confrontate.</p><p class="warn">ATTENZIONE: nuove condizioni da rinnovo in vigore dal 01/12/2026, non ancora note.</p>
+<table><thead><tr><th>Fornitore</th><th>Offerta</th><th class="n">€/Smc</th><th class="n">Fisso/mese</th>
+<th class="n">Costo annuo</th><th class="n">Risparmio vs attuale</th><th></th></tr></thead>
+<tbody><tr class="cur"><td>Eni Plenitude</td><td>Fixa Time Gas Smart (ATTUALE)</td>
+<td class="n">0,4140</td><td class="n">6,00 €</td>
+<td class="n">157,28 €</td><td class="n">—</td><td>bolletta</td></tr><tr><td>Dufercoenergia</td><td>Evergreen FIX 24 Mesi<div class="warn">Dato da verificare: penale di uscita segnalata</div></td>
+<td class="n">0,6100</td><td class="n">7,00 €</td>
+<td class="n">209,66 €</td><td class="n"><span class="neg">−52,38 €</span></td><td><a href="https://comparaoffertelucegas.it/offerte-gas-prezzo-fisso/">fonte</a></td></tr><tr><td>Eni Plenitude</td><td>Fixa Black Friday Gas (RID)</td>
+<td class="n">0,7220</td><td class="n">12,00 €</td>
+<td class="n">292,73 €</td><td class="n"><span class="neg">−135,45 €</span></td><td><a href="https://www.facile.it/energia-luce-gas/news/offerte-gas-dicembre-2026.html">fonte</a></td></tr><tr><td>Metamer</td><td>Blocco 36</td>
+<td class="n">0,7250</td><td class="n">12,00 €</td>
+<td class="n">293,35 €</td><td class="n"><span class="neg">−136,07 €</span></td><td><a href="https://www.facile.it/energia-luce-gas/news/offerte-gas-dicembre-2026.html">fonte</a></td></tr><tr><td>Iren</td><td>Offerta gas fissa (dal 4/12)</td>
+<td class="n">0,7600</td><td class="n">12,00 €</td>
+<td class="n">300,56 €</td><td class="n"><span class="neg">−143,28 €</span></td><td><a href="https://luce-gas.it/confronto/migliore-offerta-gas">fonte</a></td></tr><tr><td>Lene</td><td>Leggera Gas 24</td>
+<td class="n">0,8100</td><td class="n">n.d.</td>
+<td class="n">166,86 €</td><td class="n">dati incompleti</td><td><a href="https://selectra.net/energia/guida/confronto/tariffe-luce-gas">fonte</a></td></tr></tbody></table></section>
+<section><h2>Storico bollette</h2>
+<table><thead><tr><th>Tipo</th><th>Fornitore</th><th>Periodo</th><th class="n">Consumo</th><th class="n">Importo</th><th>Scadenza</th></tr></thead>
+<tbody><tr><td>Luce</td><td>Acea Energia</td><td>2026-11-01 → 2026-11-30</td><td class='n'>137 kWh</td><td class='n'>46,74 €</td><td>2026-12-28</td></tr><tr><td>Gas</td><td>Eni Plenitude</td><td>2026-08-01 → 2026-09-30</td><td class='n'>5 Smc</td><td class='n'>30,34 €</td><td>2026-11-06</td></tr><tr><td>Acqua</td><td>Acquedotto del Fiora</td><td>2026-03-14 → 2026-06-15</td><td class='n'>10 mc</td><td class='n'>49,80 €</td><td>2026-07-17</td></tr></tbody></table></section>
+<p class="muted" style="margin-top:24px">Prezzi della sola componente vendita (energia + quota fissa di commercializzazione), dichiarati dai comparatori. Trasporto, oneri e imposte sono regolati e uguali per tutti i fornitori, quindi esclusi dal confronto. Verificare sempre la scheda sintetica dell&#x27;offerta prima di cambiare. L'acqua non è confrontata: gestore unico.</p>
+</main></body></html>

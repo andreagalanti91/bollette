@@ -1,0 +1,16 @@
+{
+  "aggiornato": "2026-12-15",
+  "nota": "Prezzi della sola componente vendita (energia + quota fissa di commercializzazione), dichiarati dai comparatori. Trasporto, oneri e imposte sono regolati e uguali per tutti i fornitori, quindi esclusi dal confronto. Verificare sempre la scheda sintetica dell'offerta prima di cambiare.",
+  "luce": [
+    {"fornitore": "Engie", "offerta": "Energia PuntoFisso 24 mesi", "tipo_prezzo": "fisso 24 mesi", "prezzo_unitario": 0.158, "quota_fissa_mese": 7.00, "fonte": "https://selectra.net/energia/guida/confronto/migliore-offerta-luce"},
+    {"fornitore": "Pulsee", "offerta": "Luce RELAX Fix 60", "tipo_prezzo": "fisso 60 mesi", "prezzo_unitario": 0.1456, "quota_fissa_mese": 9.50, "fonte": "https://www.facile.it/energia-luce-gas/news/offerte-luce-prezzo-fisso-dicembre-2026.html"},
+    {"fornitore": "Ajò Energia", "offerta": "Fisso 36", "tipo_prezzo": "fisso 36 mesi", "prezzo_unitario": 0.185, "quota_fissa_mese": 12.00, "fonte": "https://www.facile.it/energia-luce-gas/news/offerte-luce-prezzo-fisso-dicembre-2026.html"}
+  ],
+  "gas": [
+    {"fornitore": "Eni Plenitude", "offerta": "Fixa Black Friday Gas (RID)", "tipo_prezzo": "fisso", "prezzo_unitario": 0.722, "quota_fissa_mese": 12.00, "fonte": "https://www.facile.it/energia-luce-gas/news/offerte-gas-dicembre-2026.html"},
+    {"fornitore": "Metamer", "offerta": "Blocco 36", "tipo_prezzo": "fisso 36 mesi", "prezzo_unitario": 0.725, "quota_fissa_mese": 12.00, "fonte": "https://www.facile.it/energia-luce-gas/news/offerte-gas-dicembre-2026.html"},
+    {"fornitore": "Iren", "offerta": "Offerta gas fissa (dal 4/12)", "tipo_prezzo": "fisso", "prezzo_unitario": 0.76, "quota_fissa_mese": 12.00, "fonte": "https://luce-gas.it/confronto/migliore-offerta-gas"},
+    {"fornitore": "Lene", "offerta": "Leggera Gas 24", "tipo_prezzo": "fisso 24 mesi", "prezzo_unitario": 0.81, "quota_fissa_mese": null, "fonte": "https://selectra.net/energia/guida/confronto/tariffe-luce-gas"},
+    {"fornitore": "Dufercoenergia", "offerta": "Evergreen FIX 24 Mesi", "tipo_prezzo": "fisso 24 mesi", "prezzo_unitario": 0.61, "quota_fissa_mese": 7.00, "fonte": "https://comparaoffertelucegas.it/offerte-gas-prezzo-fisso/", "avviso": "Dato da verificare: penale di uscita segnalata"}
+  ]
+}
