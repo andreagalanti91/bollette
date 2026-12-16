@@ -48,3 +48,17 @@ il 1° di ogni mese e a richiesta (Actions → "Dashboard su GitHub Pages" → R
 Una volta sola: Settings → Pages → Source: **GitHub Actions**. Su repository privato Pages richiede un piano
 GitHub a pagamento (Pro), e il sito pubblicato è comunque raggiungibile da chiunque abbia il link
 (non contiene nome, indirizzo, POD/PDR o numeri cliente; ha `noindex`).
+
+## Test
+
+`python -m pytest -q`: calcoli (`tests/test_core.py`), parser PDF su testo sintetico (`tests/test_importa_pdf.py`)
+e dashboard nel browser a 360/390/1280 px con Playwright (`tests/test_dashboard.py`, che controlla anche
+che non finiscano dati personali nella pagina pubblica). In CI girano a ogni push; su `main` la dashboard
+si pubblica solo se passano.
+
+## Skill usate (ricerca con find-skills)
+
+- `vercel-labs/agent-skills@web-design-guidelines`: revisione della dashboard (accessibilità, focus, titoli, `translate="no"`).
+- `naplesblue/apple-design-skill` (apple-liquid-glass): superfici unificate, vetro solo dove i livelli si sovrappongono (barra in alto).
+- `anthropics/skills@webapp-testing`: test Playwright in Python della dashboard.
+- `anthropics/skills@pdf`: riferimento per l'estrazione dai PDF (qui con `pdftotext`).
